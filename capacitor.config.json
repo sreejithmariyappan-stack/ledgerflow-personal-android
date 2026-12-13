@@ -1,0 +1,12 @@
+{
+"appId": "com.ledgerflow.personal",
+"appName": "LedgerFlow Personal",
+"webDir": "www",
+"android": {
+"allowMixedContent": true,
+"backgroundColor": "#0f172a"
+},
+"server": {
+"androidScheme": "https"
+}
+}
