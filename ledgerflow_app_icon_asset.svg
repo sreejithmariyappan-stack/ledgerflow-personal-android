@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="badgeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="220" fill="url(#bgGrad)"/>
+  <!-- Inner Emerald Badge -->
+  <rect x="192" y="192" width="640" height="640" rx="140" fill="url(#badgeGrad)"/>
+  <!-- LF Monogram -->
+  <text x="512" y="615" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="340" fill="#0f172a" letter-spacing="-12">LF</text>
+  <!-- Subtle Ledger Accent Line -->
+  <rect x="292" y="695" width="440" height="24" rx="12" fill="#0f172a" opacity="0.25"/>
+</svg>
