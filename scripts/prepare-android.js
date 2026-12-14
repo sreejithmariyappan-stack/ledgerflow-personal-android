@@ -1,3 +1,4 @@
+```javascript
 /**
  * LedgerFlow Personal — Android Preparation Script
  *
@@ -13,6 +14,22 @@ const { execSync } = require('child_process');
 const ROOT = path.resolve(__dirname, '..');
 const MANIFEST_PATH = path.join(ROOT, 'android', 'app', 'src', 'main', 'AndroidManifest.xml');
 const ICON_SVG = path.join(ROOT, 'assets', 'icon.svg');
+
+function ensureNativePlugins() {
+    const fsPluginDir = path.join(ROOT, 'node_modules', '@capacitor', 'filesystem');
+    const sharePluginDir = path.join(ROOT, 'node_modules', '@capacitor', 'share');
+
+    if (!fs.existsSync(fsPluginDir) || !fs.existsSync(sharePluginDir)) {
+        console.log('Installing @capacitor/filesystem and @capacitor/share for native Android storage...');
+        execSync('npm install --no-audit --no-fund @capacitor/filesystem@^6.0.2 @capacitor/share@^6.0.3', {
+            stdio: 'inherit',
+            cwd: ROOT
+        });
+        console.log('✓ Installed @capacitor/filesystem and @capacitor/share');
+    } else {
+        console.log('✓ Native Filesystem & Share plugins already installed');
+    }
+}
 
 function patchAndroidManifest() {
     if (!fs.existsSync(MANIFEST_PATH)) {
@@ -53,5 +70,7 @@ function generateIcons() {
     }
 }
 
+ensureNativePlugins();
 patchAndroidManifest();
 generateIcons();
+```
