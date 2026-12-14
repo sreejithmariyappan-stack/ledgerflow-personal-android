@@ -1546,19 +1546,32 @@
         // Unified Native Android (Capacitor Filesystem + Share) & Desktop Browser File Export
         async function saveOrShareFile(filename, data, mimeType, isBase64 = false) {
             const cap = window.Capacitor;
-            const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
+            const isNative = !!(cap && ((typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) || cap.platform === 'android' || cap.platform === 'ios'));
             const Filesystem = cap?.Plugins?.Filesystem;
             const Share = cap?.Plugins?.Share;
 
-            if (isNative && Filesystem) {
+            if (isNative) {
+                if (!Filesystem) {
+                    showToast('Android storage plugin missing in this APK build. Rebuild APK with updated package.json & prepare-android.js.', 'error');
+                    return true;
+                }
+
                 let savedToDocuments = false;
                 let shareUri = null;
 
-                // 1. Save permanently to Internal Storage -> Documents/LedgerFlow/
+                // 1. Request legacy storage permission on Android 9/10 (Android 11+ uses Scoped Storage without a popup)
                 try {
                     if (typeof Filesystem.requestPermissions === 'function') {
-                        try { await Filesystem.requestPermissions(); } catch (_) {}
+                        await Filesystem.requestPermissions();
                     }
+                } catch (_) {}
+
+                // 2. Ensure Documents/LedgerFlow folder exists and write file permanently
+                try {
+                    try {
+                        await Filesystem.mkdir({ path: 'LedgerFlow', directory: 'DOCUMENTS', recursive: true });
+                    } catch (_) {}
+
                     const docOpts = {
                         path: `LedgerFlow/${filename}`,
                         data,
@@ -1573,7 +1586,7 @@
                     console.warn('Documents write skipped, using Cache for Share:', docErr);
                 }
 
-                // 2. Write a copy to app CACHE so Android FileProvider + Share sheet always work cleanly
+                // 3. Write a copy to app CACHE so Android FileProvider + Share sheet always work cleanly
                 try {
                     const cacheOpts = {
                         path: filename,
@@ -1592,11 +1605,11 @@
                 } else if (shareUri) {
                     showToast(`Ready to save/share: ${filename}`);
                 } else {
-                    showToast('Could not save file on device.', 'error');
+                    showToast('Could not save file on device storage.', 'error');
                     return true;
                 }
 
-                // 3. Open native Android Share sheet (Save to Downloads, Google Drive, WhatsApp, etc.)
+                // 4. Open native Android Share sheet (Save to Downloads, Google Drive, WhatsApp, etc.)
                 if (Share && shareUri) {
                     try {
                         await Share.share({
@@ -1635,8 +1648,8 @@
 
         async function exportWorkbook(wb, filename) {
             const cap = window.Capacitor;
-            const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
-            if (isNative && cap?.Plugins?.Filesystem) {
+            const isNative = !!(cap && ((typeof cap.isNativePlatform === 'function' && cap.isNativePlatform()) || cap.platform === 'android' || cap.platform === 'ios'));
+            if (isNative) {
                 const b64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
                 await saveOrShareFile(
                     filename,
