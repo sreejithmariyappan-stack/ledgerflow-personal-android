@@ -1,4 +1,3 @@
-```javascript
 /**
  * LedgerFlow Personal — Android Preparation Script
  *
@@ -41,7 +40,7 @@ function patchAndroidManifest() {
     const permTag = '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />';
 
     if (!xml.includes('android.permission.WRITE_EXTERNAL_STORAGE')) {
-        xml = xml.replace('<application', `${permTag}\n    <application`);
+        xml = xml.replace('<application', permTag + '\n    <application');
         fs.writeFileSync(MANIFEST_PATH, xml, 'utf8');
         console.log('✓ Added WRITE_EXTERNAL_STORAGE permission to AndroidManifest.xml');
     } else {
@@ -73,4 +72,3 @@ function generateIcons() {
 ensureNativePlugins();
 patchAndroidManifest();
 generateIcons();
-```
