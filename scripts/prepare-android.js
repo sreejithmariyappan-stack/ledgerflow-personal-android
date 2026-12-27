@@ -41,11 +41,27 @@ function patchAndroidManifest() {
 
     if (!xml.includes('android.permission.WRITE_EXTERNAL_STORAGE')) {
         xml = xml.replace('<application', permTag + '\n    <application');
-        fs.writeFileSync(MANIFEST_PATH, xml, 'utf8');
         console.log('✓ Added WRITE_EXTERNAL_STORAGE permission to AndroidManifest.xml');
     } else {
         console.log('✓ WRITE_EXTERNAL_STORAGE permission already present');
     }
+
+    // Security Hardening: Disable unencrypted Android cloud/ADB backups & cleartext HTTP traffic
+    if (/android:allowBackup="true"/.test(xml)) {
+        xml = xml.replace(/android:allowBackup="true"/, 'android:allowBackup="false"');
+    } else if (!/android:allowBackup=/.test(xml)) {
+        xml = xml.replace(/<application\b/, '<application android:allowBackup="false"');
+    }
+
+    if (/android:usesCleartextTraffic="true"/.test(xml)) {
+        xml = xml.replace(/android:usesCleartextTraffic="true"/, 'android:usesCleartextTraffic="false"');
+    } else if (!/android:usesCleartextTraffic=/.test(xml)) {
+        xml = xml.replace(/<application\b/, '<application android:usesCleartextTraffic="false"');
+    }
+
+    fs.writeFileSync(MANIFEST_PATH, xml, 'utf8');
+    console.log('✓ Hardened AndroidManifest.xml (allowBackup=false, usesCleartextTraffic=false)');
+}
 }
 
 function generateIcons() {
