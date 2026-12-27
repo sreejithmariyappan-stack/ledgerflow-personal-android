@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>LedgerFlow Personal — Offline Double-Entry Accounting</title>
+    <!-- CDN scripts are automatically replaced with local offline bundles by scripts/build-offline.js -->
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
     <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
@@ -198,14 +199,12 @@
         <!-- Sticky Top Header -->
         <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
             <div class="px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-                <!-- Left: Menu & Page Title -->
                 <div class="flex items-center gap-2 min-w-0">
                     <button type="button" onclick="openMobileDrawer()" class="lg:hidden p-2 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700" aria-label="Open menu">☰</button>
                     <div class="lg:hidden w-7 h-7 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shrink-0">LF</div>
                     <h1 id="headerPageTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">Dashboard</h1>
                 </div>
 
-                <!-- Right: Period Filter, Lock Pill, User Pill, Quick Actions -->
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <select id="globalPeriodFilter" onchange="handleGlobalPeriodChange()" class="bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 text-xs font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-900/10">
                         <option value="this_month">This Month</option>
@@ -247,7 +246,6 @@
                     </div>
                 </div>
 
-                <!-- KPI Strip -->
                 <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
                     <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm">
                         <div class="text-[11px] font-semibold uppercase text-slate-500">Net Worth</div>
@@ -276,7 +274,6 @@
                     </div>
                 </div>
 
-                <!-- Charts -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                     <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 p-4 sm:p-5 shadow-sm flex flex-col">
                         <div class="mb-3">
@@ -301,7 +298,6 @@
                     </div>
                 </div>
 
-                <!-- Bottom Row: Recent Journals & Liquid Balances -->
                 <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
                     <div class="lg:col-span-2 bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
                         <div class="px-4 py-3 border-b border-slate-200 flex items-center justify-between">
@@ -460,7 +456,6 @@
                     </div>
                 </div>
 
-                <!-- Step 1 -->
                 <div id="importStep1" class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
                     <div class="max-w-md">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Target Bank / Cash / Credit Card Account</label>
@@ -476,7 +471,6 @@
                     <p class="text-[11px] text-slate-500">Max file size: 10 MB. Processing runs 100% offline inside this device.</p>
                 </div>
 
-                <!-- Step 2 -->
                 <div id="importStep2" class="hidden bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-4">
                     <h3 class="text-sm font-bold text-slate-900">Map Statement Columns</h3>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
@@ -528,7 +522,6 @@
                     </div>
                 </div>
 
-                <!-- Step 3 -->
                 <div id="importStep3" class="hidden space-y-4">
                     <div class="bg-white rounded-xl border border-slate-200 p-4 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                         <div class="space-y-1">
@@ -606,7 +599,6 @@
 
             <!-- ========== TAB 5: TAGS & RULES ========== -->
             <section id="tab-tags" class="tab-panel hidden space-y-6">
-                <!-- Reporting Tags -->
                 <div class="space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -618,7 +610,6 @@
                     <div id="tagsListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
                 </div>
 
-                <!-- Auto-Categorization Rules -->
                 <div class="space-y-3 pt-2 border-t border-slate-200">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
@@ -749,7 +740,6 @@
                     <p class="text-xs text-slate-500">Manage password security, period lock dates, encrypted backups, and exports</p>
                 </div>
 
-                <!-- Profile & Password -->
                 <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-900">Account Profile &amp; Password</h3>
                     <p id="profileSummaryText" class="text-xs text-slate-600"></p>
@@ -760,7 +750,6 @@
                     </form>
                 </div>
 
-                <!-- Period Lock Date -->
                 <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-900">Accounting Period Lock Date</h3>
                     <p id="lockDateStatusText" class="text-xs text-slate-600"></p>
@@ -771,7 +760,6 @@
                     </div>
                 </div>
 
-                <!-- Backups & Exports -->
                 <div class="bg-white rounded-xl border border-slate-200 p-5 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-slate-900">Local File Auto-Save &amp; Backups</h3>
                     <p class="text-xs text-slate-500">Data auto-saves locally inside this app. On Android, backups &amp; Excel exports save to <strong>Documents/LedgerFlow/</strong> and open the Share menu.</p>
@@ -789,7 +777,6 @@
                     <div id="linkedFileInfo" class="text-xs text-slate-500"></div>
                 </div>
 
-                <!-- Danger Zone -->
                 <div class="bg-white rounded-xl border border-rose-200 p-5 shadow-sm space-y-3">
                     <h3 class="text-sm font-bold text-rose-800">Workspace Data Reset</h3>
                     <p class="text-xs text-slate-500">Protected by two-step typed confirmation. Always download a backup first.</p>
@@ -805,11 +792,26 @@
 </div>
 
 <!-- ==================== SEARCHABLE ACCOUNT DROPDOWN PORTAL ==================== -->
-<div id="assDropdownPortal" class="hidden fixed z-[9995] bg-white rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col max-h-72">
-    <div class="p-2 border-b border-slate-100 bg-slate-50">
-        <input type="text" id="assSearchInput" placeholder="Type code, name, or type..." class="w-full px-2.5 py-1.5 text-xs bg-white border border-slate-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-emerald-500">
+<div id="assBackdrop" class="hidden fixed inset-0 z-[9994] bg-slate-900/60 sm:hidden"></div>
+<div id="assDropdownPortal" role="dialog" aria-modal="true" aria-label="Select Account" class="hidden fixed z-[9995] bg-white rounded-2xl sm:rounded-xl shadow-2xl border border-slate-200 overflow-hidden flex flex-col">
+    <!-- Mobile Picker Header -->
+    <div class="sm:hidden px-4 py-3 border-b border-slate-200 bg-slate-900 text-white flex items-center justify-between shrink-0">
+        <div class="min-w-0">
+            <div id="assModalTitle" class="text-sm font-bold leading-tight truncate">Select Account</div>
+            <div class="text-[10px] text-slate-300">Tap an account below or type to filter</div>
+        </div>
+        <button type="button" id="assCloseBtn" class="ml-3 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-white text-xs font-semibold shrink-0">Done ✕</button>
     </div>
-    <div id="assOptionsList" class="overflow-y-auto flex-1 divide-y divide-slate-50 text-xs"></div>
+    <!-- Pinned Search Bar -->
+    <div class="p-2.5 sm:p-2 border-b border-slate-200 bg-slate-50 flex items-center gap-2 shrink-0">
+        <div class="relative flex-1">
+            <input type="text" id="assSearchInput" inputmode="search" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" placeholder="Search code, account name, or type..." class="w-full pl-3 pr-8 py-2.5 sm:py-1.5 text-base sm:text-xs bg-white border border-slate-300 rounded-xl sm:rounded-lg text-slate-900 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+            <button type="button" id="assSearchClearBtn" aria-label="Clear search" class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-5 h-5 rounded-full bg-slate-200 text-slate-600 text-[11px] font-bold flex items-center justify-center">✕</button>
+        </div>
+        <button type="button" id="assHideKbBtn" class="hidden sm:hidden px-2.5 py-2.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-semibold shrink-0">Hide Keys</button>
+    </div>
+    <!-- Scrollable Options List -->
+    <div id="assOptionsList" class="overflow-y-auto flex-1 min-h-0 divide-y divide-slate-100 text-sm sm:text-xs" style="-webkit-overflow-scrolling: touch; overscroll-behavior: contain;"></div>
 </div>
 
 <!-- ==================== MODAL: QUICK ENTRY ==================== -->
@@ -1105,31 +1107,43 @@
 
 <script>
 // =====================================================================
-// 1. CONSTANTS & STATE
+// 1. CONSTANTS & APPLICATION STATE
 // =====================================================================
 const USERS_STORAGE_KEY = 'ledgerflow_users_v1';
 const SESSION_STORAGE_KEY = 'ledgerflow_session_v1';
 const LOCKOUT_STORAGE_KEY = 'ledgerflow_login_guard_v1';
-const MAX_UPLOAD_BYTES = 10 * 1024 * 1024;
-const IDLE_LOGOUT_MS = 15 * 60 * 1000;
+const MAX_UPLOAD_BYTES = 10 * 1024 * 1024; // 10 MB upload cap
+const IDLE_LOGOUT_MS = 15 * 60 * 1000;     // 15-minute inactivity auto-lock
 const PBKDF2_ITERATIONS = 100000;
 const FALLBACK_HASH_ROUNDS = 5000;
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
-const CHART_PALETTE = ['#0f172a', '#10b981', '#f43f5e', '#6366f1', '#f59e0b', '#06b6d4', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
 
 const TAB_TITLES = {
     dashboard: 'Dashboard',
-    transactions: 'Transactions & Account Ledger',
-    import: 'Bank Statement Import',
+    transactions: 'Transactions & Ledger',
+    import: 'Bank Import',
     accounts: 'Chart of Accounts',
-    tags: 'Reporting Tags & Rules',
-    reports: 'Financial Statements & Reports',
-    settings: 'Settings & Backups'
+    tags: 'Tags & Rules',
+    reports: 'Financial Reports',
+    settings: 'Settings & Backup'
 };
+
+const CHART_PALETTE = [
+    '#0f172a', '#10b981', '#f43f5e', '#6366f1', '#f59e0b',
+    '#06b6d4', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b',
+    '#84cc16', '#ea580c'
+];
 
 let usersRegistry = [];
 let currentUser = null;
-let state = { accounts: [], journals: [], lockDate: '', catRules: [], learnedPatterns: {}, reportingTags: [] };
+let state = {
+    accounts: [],
+    journals: [],
+    lockDate: '',
+    catRules: [],
+    learnedPatterns: {},
+    reportingTags: []
+};
 
 let ui = {
     activeTab: 'dashboard',
@@ -1147,65 +1161,21 @@ let ui = {
     doughnutChart: null,
     safetyConfirm: null,
     accountCreateCallback: null,
+    periodPreset: 'all_time',
+    periodStart: '',
+    periodEnd: '',
     txDatePreset: 'all_time',
+    txStartDate: '',
+    txEndDate: '',
+    txExactDate: '',
     backupCryptoMode: 'encrypt',
     backupCryptoCallback: null,
     idleTimer: null
 };
 
 // =====================================================================
-// 2. CRYPTO, SHA-256 FALLBACK, AUTH & SESSION
+// 2. CRYPTOGRAPHY & AUTHENTICATION (PBKDF2-HMAC-SHA256 + FALLBACK)
 // =====================================================================
-function sha256Fallback(ascii) {
-    const rightRotate = (v, amt) => (v >>> amt) | (v << (32 - amt));
-    const maxWord = Math.pow(2, 32);
-    let result = '';
-    const words = [];
-    const utf8 = unescape(encodeURIComponent(ascii));
-    const len = utf8.length * 8;
-    const hash = [];
-    const k = [];
-    let primeCounter = 0;
-    const isComposite = {};
-    for (let cand = 2; primeCounter < 64; cand++) {
-        if (!isComposite[cand]) {
-            for (let i = 0; i < 313; i += cand) isComposite[i] = cand;
-            hash[primeCounter] = (Math.pow(cand, 0.5) * maxWord) | 0;
-            k[primeCounter++] = (Math.pow(cand, 1 / 3) * maxWord) | 0;
-        }
-    }
-    let s = utf8 + '\x80';
-    while (s.length % 64 - 56) s += '\x00';
-    for (let i = 0; i < s.length; i++) {
-        const j = s.charCodeAt(i);
-        words[i >> 2] |= j << ((3 - i) % 4) * 8;
-    }
-    words[words.length] = (len / maxWord) | 0;
-    words[words.length] = len;
-    for (let j = 0; j < words.length;) {
-        const w = words.slice(j, j += 16);
-        const oldHash = hash.slice(0);
-        for (let i = 0; i < 64; i++) {
-            const w15 = w[i - 15], w2 = w[i - 2];
-            const a = hash[0], e = hash[4];
-            const temp1 = hash[7] + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) + ((e & hash[5]) ^ ((~e) & hash[6])) + k[i] +
-                (w[i] = i < 16 ? w[i] : (w[i - 16] + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) + w[i - 7] + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) | 0);
-            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
-            hash.unshift((temp1 + temp2) | 0);
-            hash[4] = (hash[4] + temp1) | 0;
-            hash.pop();
-        }
-        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
-    }
-    for (let i = 0; i < 8; i++) {
-        for (let j = 3; j + 1; j--) {
-            const b = (hash[i] >> (j * 8)) & 255;
-            result += ((b < 16) ? '0' : '') + b.toString(16);
-        }
-    }
-    return result;
-}
-
 function secureRandomHex(byteLen = 16) {
     try {
         if (window.crypto && window.crypto.getRandomValues) {
@@ -1215,7 +1185,9 @@ function secureRandomHex(byteLen = 16) {
         }
     } catch (_) {}
     let out = '';
-    for (let i = 0; i < byteLen; i++) out += Math.floor(Math.random() * 256).toString(16).padStart(2, '0');
+    for (let i = 0; i < byteLen; i++) {
+        out += Math.floor(Math.random() * 256).toString(16).padStart(2, '0');
+    }
     return out;
 }
 
@@ -1224,12 +1196,88 @@ function bytesToHex(bytes) {
 }
 
 function hexToBytes(hex) {
-    if (typeof hex !== 'string' || hex.length % 2 !== 0 || !/^[0-9a-fA-F]*$/.test(hex)) {
-        throw new Error('Invalid hex string');
+    const clean = String(hex || '').replace(/[^0-9a-fA-F]/g, '');
+    const bytes = new Uint8Array(clean.length / 2);
+    for (let i = 0; i < bytes.length; i++) {
+        bytes[i] = parseInt(clean.substr(i * 2, 2), 16);
     }
-    const bytes = new Uint8Array(hex.length / 2);
-    for (let i = 0; i < bytes.length; i++) bytes[i] = parseInt(hex.substr(i * 2, 2), 16);
     return bytes;
+}
+
+// Constant-time string comparison to reduce timing side-channel risk
+function timingSafeEqual(a, b) {
+    const sa = String(a || '');
+    const sb = String(b || '');
+    if (sa.length !== sb.length) return false;
+    let diff = 0;
+    for (let i = 0; i < sa.length; i++) {
+        diff |= sa.charCodeAt(i) ^ sb.charCodeAt(i);
+    }
+    return diff === 0;
+}
+
+// Pure-JS SHA-256 fallback (used only when window.crypto.subtle is unavailable)
+function sha256Fallback(ascii) {
+    function rightRotate(val, amt) {
+        return (val >>> amt) | (val << (32 - amt));
+    }
+    const maxWord = Math.pow(2, 32);
+    const words = [];
+    const utf8 = unescape(encodeURIComponent(String(ascii)));
+    const bitLen = utf8.length * 8;
+    const hash = [];
+    const k = [];
+    let primeCounter = 0;
+    const isComposite = {};
+    for (let candidate = 2; primeCounter < 64; candidate++) {
+        if (!isComposite[candidate]) {
+            for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+            hash[primeCounter] = (Math.pow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (Math.pow(candidate, 1 / 3) * maxWord) | 0;
+        }
+    }
+    const padded = utf8 + '\x80';
+    let s = padded;
+    while ((s.length % 64) - 56) s += '\x00';
+    for (let i = 0; i < s.length; i++) {
+        const j = s.charCodeAt(i);
+        if (j >> 8) return '';
+        words[i >> 2] |= j << ((3 - i) % 4) * 8;
+    }
+    words[words.length] = (bitLen / maxWord) | 0;
+    words[words.length] = bitLen | 0;
+    for (let j = 0; j < words.length;) {
+        const w = words.slice(j, j += 16);
+        const oldHash = hash.slice(0);
+        for (let i = 0; i < 64; i++) {
+            const w15 = w[i - 15], w2 = w[i - 2];
+            const a = hash[0], e = hash[4];
+            const temp1 = hash[7]
+                + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+                + ((e & hash[5]) ^ ((~e) & hash[6]))
+                + k[i]
+                + (w[i] = (i < 16) ? w[i] : (
+                    w[i - 16]
+                    + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                    + w[i - 7]
+                    + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+                ) | 0);
+            const temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+                + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash.unshift((temp1 + temp2) | 0);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.length = 8;
+        }
+        for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+    }
+    let result = '';
+    for (let i = 0; i < 8; i++) {
+        for (let j = 3; j + 1; j--) {
+            const b = (hash[i] >> (j * 8)) & 255;
+            result += ((b < 16) ? '0' : '') + b.toString(16);
+        }
+    }
+    return result;
 }
 
 async function hashPassword(password, salt) {
@@ -1246,7 +1294,9 @@ async function hashPassword(password, salt) {
         }
     } catch (_) {}
     let h = `${salt}:${password}`;
-    for (let i = 0; i < FALLBACK_HASH_ROUNDS; i++) h = sha256Fallback(`${h}:${salt}`);
+    for (let i = 0; i < FALLBACK_HASH_ROUNDS; i++) {
+        h = sha256Fallback(`${h}:${salt}`);
+    }
     return `sha256_iter$${FALLBACK_HASH_ROUNDS}$${h}`;
 }
 
@@ -1254,46 +1304,86 @@ async function verifyPassword(password, user) {
     const stored = String(user.passwordHash || '');
     if (stored.startsWith('pbkdf2_v1$')) {
         const computed = await hashPassword(password, user.salt);
-        return { ok: computed === stored, needsUpgrade: false };
+        return { ok: timingSafeEqual(computed, stored), needsUpgrade: false };
     }
     if (stored.startsWith('sha256_iter$')) {
         const rounds = parseInt(stored.split('$')[1], 10) || FALLBACK_HASH_ROUNDS;
         let h = `${user.salt}:${password}`;
         for (let i = 0; i < rounds; i++) h = sha256Fallback(`${h}:${user.salt}`);
         const computed = `sha256_iter$${rounds}$${h}`;
-        return { ok: computed === stored, needsUpgrade: !!(window.crypto && window.crypto.subtle) };
+        return { ok: timingSafeEqual(computed, stored), needsUpgrade: !!(window.crypto && window.crypto.subtle) };
     }
+    // Legacy single-round SHA-256 upgrade path
     const input = `${user.salt}:${password}`;
-    let legacy = '';
+    let legacyHash = '';
     try {
         if (window.crypto && window.crypto.subtle) {
             const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(input));
-            legacy = bytesToHex(new Uint8Array(buf));
+            legacyHash = bytesToHex(new Uint8Array(buf));
         } else {
-            legacy = sha256Fallback(input);
+            legacyHash = sha256Fallback(input);
         }
     } catch (_) {
-        legacy = sha256Fallback(input);
+        legacyHash = sha256Fallback(input);
     }
-    return { ok: legacy === stored, needsUpgrade: true };
+    return { ok: timingSafeEqual(legacyHash, stored), needsUpgrade: true };
 }
 
 function getLoginGuard() {
-    try { return JSON.parse(localStorage.getItem(LOCKOUT_STORAGE_KEY) || '{}') || { attempts: 0, lockUntil: 0 }; }
-    catch (_) { return { attempts: 0, lockUntil: 0 }; }
+    try {
+        const raw = localStorage.getItem(LOCKOUT_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : { attempts: 0, lockUntil: 0 };
+    } catch (_) {
+        return { attempts: 0, lockUntil: 0 };
+    }
 }
-function setLoginGuard(g) {
-    try { localStorage.setItem(LOCKOUT_STORAGE_KEY, JSON.stringify(g)); } catch (_) {}
+
+function setLoginGuard(guard) {
+    try {
+        localStorage.setItem(LOCKOUT_STORAGE_KEY, JSON.stringify(guard));
+    } catch (_) {}
 }
+
 function loadUsersRegistry() {
     try {
         const raw = localStorage.getItem(USERS_STORAGE_KEY);
-        usersRegistry = raw ? JSON.parse(raw) : [];
-        if (!Array.isArray(usersRegistry)) usersRegistry = [];
-    } catch (_) { usersRegistry = []; }
+        const parsed = raw ? JSON.parse(raw) : [];
+        usersRegistry = Array.isArray(parsed) ? parsed.filter(u => u && u.id && u.username) : [];
+    } catch (_) {
+        usersRegistry = [];
+    }
 }
+
 function saveUsersRegistry() {
-    try { localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersRegistry)); } catch (_) {}
+    try {
+        localStorage.setItem(USERS_STORAGE_KEY, JSON.stringify(usersRegistry));
+    } catch (_) {
+        showToast('Could not save user registry (storage full).', 'error');
+    }
+}
+
+async function ensureDemoUserExists() {
+    loadUsersRegistry();
+    if (!usersRegistry.some(u => u.username === 'demo')) {
+        const salt = secureRandomHex(16);
+        const passwordHash = await hashPassword('demo123', salt);
+        const demoUser = {
+            id: 'u_demo',
+            username: 'demo',
+            displayName: 'Demo Account',
+            salt,
+            passwordHash,
+            isDefaultDemo: true,
+            createdAt: new Date().toISOString()
+        };
+        usersRegistry.push(demoUser);
+        saveUsersRegistry();
+        if (!localStorage.getItem(`ledgerflow_data_${demoUser.id}`)) {
+            try {
+                localStorage.setItem(`ledgerflow_data_${demoUser.id}`, JSON.stringify(createSampleData()));
+            } catch (_) {}
+        }
+    }
 }
 
 function switchAuthTab(tab) {
@@ -1310,36 +1400,17 @@ function switchAuthTab(tab) {
     document.getElementById('regErrorMsg').classList.add('hidden');
 }
 
-async function ensureDemoUserExists() {
-    loadUsersRegistry();
-    if (!usersRegistry.some(u => u.username === 'demo')) {
-        const salt = secureRandomHex(16);
-        const hash = await hashPassword('demo123', salt);
-        const demoUser = {
-            id: 'u_demo',
-            username: 'demo',
-            displayName: 'Demo Account',
-            salt,
-            passwordHash: hash,
-            isDefaultDemo: true,
-            createdAt: new Date().toISOString()
-        };
-        usersRegistry.push(demoUser);
-        saveUsersRegistry();
-        if (!localStorage.getItem(`ledgerflow_data_${demoUser.id}`)) {
-            localStorage.setItem(`ledgerflow_data_${demoUser.id}`, JSON.stringify(createSampleData()));
-        }
-    }
-}
-
 function renderQuickPickUsers() {
     const box = document.getElementById('quickPickUsersBox');
     const list = document.getElementById('quickPickUsersList');
     if (!box || !list) return;
-    if (!usersRegistry.length) { box.classList.add('hidden'); return; }
+    if (!usersRegistry.length) {
+        box.classList.add('hidden');
+        return;
+    }
     box.classList.remove('hidden');
     list.innerHTML = usersRegistry.map(u => `
-        <button type="button" data-username="${escapeHtml(u.username)}" class="quick-pick-user-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 hover:text-emerald-800 border border-slate-200 text-xs font-medium text-slate-700">
+        <button type="button" data-username="${escapeHtml(u.username)}" class="quick-pick-user-btn px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-emerald-50 border border-slate-200 text-slate-700 hover:text-emerald-800 text-[11px] font-medium transition-colors">
             ${escapeHtml(u.displayName)} (@${escapeHtml(u.username)})
         </button>
     `).join('');
@@ -1350,37 +1421,6 @@ function quickFillUser(username) {
     document.getElementById('loginUsername').value = username;
     document.getElementById('loginPassword').value = '';
     document.getElementById('loginPassword').focus();
-}
-
-async function handleLogin(e) {
-    e.preventDefault();
-    const username = document.getElementById('loginUsername').value.trim().toLowerCase();
-    const password = document.getElementById('loginPassword').value;
-    const errEl = document.getElementById('loginErrorMsg');
-    errEl.classList.add('hidden');
-
-    const guard = getLoginGuard();
-    if (guard.lockUntil && Date.now() < guard.lockUntil) {
-        const secs = Math.ceil((guard.lockUntil - Date.now()) / 1000);
-        errEl.textContent = `Too many failed attempts. Please wait ${secs}s before trying again.`;
-        errEl.classList.remove('hidden');
-        return;
-    }
-
-    const user = usersRegistry.find(u => u.username === username);
-    if (!user) { recordFailedLogin(errEl, 'Invalid username or password.'); return; }
-    const res = await verifyPassword(password, user);
-    if (!res.ok) { recordFailedLogin(errEl, 'Invalid username or password.'); return; }
-
-    setLoginGuard({ attempts: 0, lockUntil: 0 });
-    document.getElementById('loginPassword').value = '';
-    if (res.needsUpgrade) {
-        const newSalt = secureRandomHex(16);
-        user.salt = newSalt;
-        user.passwordHash = await hashPassword(password, newSalt);
-        saveUsersRegistry();
-    }
-    activateUserSession(user);
 }
 
 function recordFailedLogin(errEl, baseMsg) {
@@ -1396,6 +1436,44 @@ function recordFailedLogin(errEl, baseMsg) {
         errEl.textContent = `${baseMsg} (${5 - guard.attempts} attempt(s) left before cooldown.)`;
     }
     errEl.classList.remove('hidden');
+}
+
+async function handleLogin(e) {
+    e.preventDefault();
+    const username = document.getElementById('loginUsername').value.trim().toLowerCase();
+    const password = document.getElementById('loginPassword').value;
+    const errEl = document.getElementById('loginErrorMsg');
+    errEl.classList.add('hidden');
+
+    const guard = getLoginGuard();
+    const now = Date.now();
+    if (guard.lockUntil && now < guard.lockUntil) {
+        const secs = Math.ceil((guard.lockUntil - now) / 1000);
+        errEl.textContent = `Too many failed attempts. Please wait ${secs}s before trying again.`;
+        errEl.classList.remove('hidden');
+        return;
+    }
+
+    const user = usersRegistry.find(u => u.username === username);
+    if (!user) {
+        recordFailedLogin(errEl, 'Invalid username or password.');
+        return;
+    }
+    const res = await verifyPassword(password, user);
+    if (!res.ok) {
+        recordFailedLogin(errEl, 'Invalid username or password.');
+        return;
+    }
+
+    setLoginGuard({ attempts: 0, lockUntil: 0 });
+    document.getElementById('loginPassword').value = '';
+    if (res.needsUpgrade) {
+        const newSalt = secureRandomHex(16);
+        user.salt = newSalt;
+        user.passwordHash = await hashPassword(password, newSalt);
+        saveUsersRegistry();
+    }
+    activateUserSession(user);
 }
 
 async function loginWithDemoAccount() {
@@ -1414,7 +1492,7 @@ async function handleRegister(e) {
     const errEl = document.getElementById('regErrorMsg');
     errEl.classList.add('hidden');
 
-    if (username.length < 2 || username.length > 32) {
+    if (!username || username.length < 2 || username.length > 32) {
         errEl.textContent = 'Username must be 2–32 characters (letters, numbers, underscore).';
         errEl.classList.remove('hidden');
         return;
@@ -1446,14 +1524,15 @@ async function handleRegister(e) {
         isDefaultDemo: false,
         createdAt: new Date().toISOString()
     };
-    usersRegistry.push(newUser);
-    saveUsersRegistry();
+    const initialData = seedSample ? createSampleData() : createEmptyBooks();
     try {
-        localStorage.setItem(`ledgerflow_data_${newUser.id}`, JSON.stringify(seedSample ? createSampleData() : createEmptyBooks()));
+        localStorage.setItem(`ledgerflow_data_${newUser.id}`, JSON.stringify(initialData));
     } catch (_) {
         showToast('Device storage is full. Could not initialize workspace.', 'error');
         return;
     }
+    usersRegistry.push(newUser);
+    saveUsersRegistry();
     document.getElementById('regPassword').value = '';
     document.getElementById('regConfirmPassword').value = '';
     activateUserSession(newUser);
@@ -1473,20 +1552,41 @@ function resetIdleTimer() {
 
 function activateUserSession(user) {
     currentUser = user;
-    localStorage.setItem(SESSION_STORAGE_KEY, user.id);
+    try { localStorage.setItem(SESSION_STORAGE_KEY, user.id); } catch (_) {}
     const rawData = localStorage.getItem(`ledgerflow_data_${user.id}`);
     if (rawData) {
-        try { state = sanitizeImportedState(JSON.parse(rawData)); }
-        catch (_) { state = createSampleData(); }
+        try {
+            state = sanitizeImportedState(JSON.parse(rawData));
+        } catch (_) {
+            state = createSampleData();
+        }
     } else {
         state = createSampleData();
         persistState();
     }
+
+    ui.periodPreset = 'all_time';
+    ui.periodStart = '';
+    ui.periodEnd = '';
+    ui.txDatePreset = 'all_time';
+    ui.txStartDate = '';
+    ui.txEndDate = '';
+    ui.txExactDate = '';
+    const txP = document.getElementById('txDatePreset');
+    if (txP) txP.value = 'all_time';
+    const txS = document.getElementById('txStartDate');
+    if (txS) txS.value = '';
+    const txE = document.getElementById('txEndDate');
+    if (txE) txE.value = '';
+    const txEx = document.getElementById('txExactDate');
+    if (txEx) txEx.value = '';
+
     document.getElementById('headerUserLabel').textContent = user.displayName;
     document.getElementById('sidebarUserLabel').textContent = `${user.displayName} (@${user.username})`;
     document.getElementById('mobileDrawerUser').textContent = `${user.displayName} (@${user.username})`;
     document.getElementById('authScreen').classList.add('hidden');
     document.getElementById('appShell').classList.remove('hidden');
+
     updateHeaderLockPill();
     syncPeriodInputsToUI();
     resetIdleTimer();
@@ -1498,7 +1598,7 @@ function logoutUser() {
     AccountSearchSelect.close();
     closeMobileDrawer();
     currentUser = null;
-    localStorage.removeItem(SESSION_STORAGE_KEY);
+    try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
     ['loginPassword', 'regPassword', 'regConfirmPassword', 'cpCurrentPwd', 'cpNewPwd', 'bcPassphrase', 'bcPassphraseConfirm'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = '';
@@ -1513,9 +1613,15 @@ async function handleChangePassword(e) {
     if (!currentUser) return;
     const curPwd = document.getElementById('cpCurrentPwd').value;
     const newPwd = document.getElementById('cpNewPwd').value;
-    if (newPwd.length < 6) { showToast('New password must be at least 6 characters.', 'error'); return; }
+    if (newPwd.length < 6) {
+        showToast('New password must be at least 6 characters.', 'error');
+        return;
+    }
     const check = await verifyPassword(curPwd, currentUser);
-    if (!check.ok) { showToast('Current password is incorrect.', 'error'); return; }
+    if (!check.ok) {
+        showToast('Current password is incorrect.', 'error');
+        return;
+    }
     const newSalt = secureRandomHex(16);
     currentUser.salt = newSalt;
     currentUser.passwordHash = await hashPassword(newPwd, newSalt);
@@ -1526,26 +1632,39 @@ async function handleChangePassword(e) {
     document.getElementById('cpCurrentPwd').value = '';
     document.getElementById('cpNewPwd').value = '';
     renderBackupSettings();
-    showToast('Password updated (PBKDF2-SHA256).');
+    showToast('Password updated successfully (PBKDF2-SHA256).');
 }
 
 // =====================================================================
-// 3. UTILITIES, SANITIZERS, PERSISTENCE & NATIVE ANDROID EXPORT
+// 3. UTILITIES, SANITIZERS, ENCRYPTION & NATIVE ANDROID EXPORTS
 // =====================================================================
-function uid(prefix = 'id') { return `${prefix}_${Date.now().toString(36)}_${secureRandomHex(4)}`; }
-function safeId(val) { return String(val || '').replace(/[^a-zA-Z0-9_-]/g, ''); }
-function isSafeObjectKey(k) { return typeof k === 'string' && !FORBIDDEN_KEYS.has(k) && k.length > 0 && k.length <= 120; }
+function uid(prefix = 'id') {
+    return `${prefix}_${Date.now().toString(36)}_${secureRandomHex(4)}`;
+}
+
+function safeId(val) {
+    return String(val || '').replace(/[^a-zA-Z0-9_-]/g, '');
+}
+
+function isSafeObjectKey(k) {
+    return typeof k === 'string' && !FORBIDDEN_KEYS.has(k) && k.length > 0 && k.length <= 120;
+}
 
 function escapeHtml(str) {
-    return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;').replace(/'/g, '&#039;');
+    return String(str === null || str === undefined ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
 }
 
+// Neutralize Excel/CSV formula injection (CWE-1236) on exported text cells
 function sanitizeSpreadsheetCell(val) {
     if (typeof val === 'number' || val === null || val === undefined) return val;
     const s = String(val);
-    return /^[=+\-@\t\r]/.test(s) ? "'" + s : s;
+    if (/^[=+\-@\t\r]/.test(s)) return "'" + s;
+    return s;
 }
 
 function formatDateISO(dt) {
@@ -1555,16 +1674,35 @@ function formatDateISO(dt) {
     return `${y}-${m}-${d}`;
 }
 
-function formatDateDisplay(iso) {
-    if (!iso || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return iso || '';
-    const [y, m, d] = iso.split('-').map(Number);
+function formatDateDisplay(isoStr) {
+    if (!isoStr || !/^\d{4}-\d{2}-\d{2}$/.test(isoStr)) return String(isoStr || '');
+    const [y, m, d] = isoStr.split('-').map(Number);
     return new Date(y, m - 1, d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
 }
 
 function formatCurrency(val) {
     const n = Number(val) || 0;
-    const abs = Math.abs(n).toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return `${n < -0.004 ? '-' : ''}₹${abs}`;
+    const absStr = new Intl.NumberFormat('en-IN', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }).format(Math.abs(n));
+    return `${n < 0 ? '-' : ''}₹${absStr}`;
+}
+
+function isDateLocked(isoDate) {
+    return !!(state.lockDate && isoDate && isoDate <= state.lockDate);
+}
+
+function updateHeaderLockPill() {
+    const pill = document.getElementById('headerLockPill');
+    if (!pill) return;
+    if (state.lockDate) {
+        pill.textContent = `🔒 Locked ≤ ${formatDateDisplay(state.lockDate)}`;
+        pill.className = 'hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 text-amber-800 border border-amber-200 hover:bg-amber-100';
+    } else {
+        pill.textContent = '🔓 Unlocked';
+        pill.className = 'hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+    }
 }
 
 function showToast(message, type = 'success') {
@@ -1572,58 +1710,70 @@ function showToast(message, type = 'success') {
     if (!container) return;
     const el = document.createElement('div');
     const bg = type === 'error' ? 'bg-rose-600' : 'bg-slate-900';
-    el.className = `${bg} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto transition-opacity duration-300 max-w-xs`;
+    el.className = `${bg} text-white text-xs font-semibold px-4 py-2.5 rounded-xl shadow-lg pointer-events-auto transition-opacity duration-300`;
     el.textContent = message;
     container.appendChild(el);
-    setTimeout(() => { el.classList.add('opacity-0'); setTimeout(() => el.remove(), 300); }, 3200);
+    setTimeout(() => {
+        el.classList.add('opacity-0');
+        setTimeout(() => el.remove(), 300);
+    }, 3200);
 }
 
 function sanitizeImportedState(parsed) {
+    const src = (parsed && typeof parsed === 'object') ? parsed : {};
     const validTypes = new Set(['Asset', 'Liability', 'Equity', 'Income', 'Expense']);
     const isoRe = /^\d{4}-\d{2}-\d{2}$/;
 
-    const accounts = Array.isArray(parsed?.accounts) ? parsed.accounts.filter(a => a && typeof a === 'object').map(a => ({
-        id: safeId(a.id) || uid('a'),
-        code: /^\d{5}$/.test(String(a.code || '')) ? String(a.code) : '59999',
-        name: String(a.name || 'Unnamed Account').slice(0, 120),
-        type: validTypes.has(a.type) ? a.type : 'Expense',
-        parentId: a.parentId ? safeId(a.parentId) : '',
-        isCashAccount: !!a.isCashAccount
-    })) : [];
+    const accounts = Array.isArray(src.accounts)
+        ? src.accounts.filter(a => a && typeof a === 'object').map(a => ({
+            id: safeId(a.id) || uid('a'),
+            code: /^\d{5}$/.test(String(a.code || '')) ? String(a.code) : '59999',
+            name: String(a.name || 'Unnamed Account').slice(0, 120),
+            type: validTypes.has(a.type) ? a.type : 'Expense',
+            parentId: a.parentId ? safeId(a.parentId) : '',
+            isCashAccount: !!a.isCashAccount
+        }))
+        : [];
 
-    const journals = Array.isArray(parsed?.journals) ? parsed.journals.filter(j => j && typeof j === 'object' && isoRe.test(String(j.date || ''))).map(j => {
-        const cleanTags = Object.create(null);
-        if (j.tags && typeof j.tags === 'object' && !Array.isArray(j.tags)) {
-            Object.entries(j.tags).forEach(([k, v]) => {
-                if (isSafeObjectKey(k) && typeof v === 'string') cleanTags[k] = v.slice(0, 100);
-            });
-        }
-        const lines = Array.isArray(j.lines) ? j.lines.filter(l => l && typeof l === 'object').map(l => ({
-            accountId: safeId(l.accountId),
-            debit: Math.max(0, Number.isFinite(Number(l.debit)) ? Number(l.debit) : 0),
-            credit: Math.max(0, Number.isFinite(Number(l.credit)) ? Number(l.credit) : 0)
-        })) : [];
-        return {
-            id: safeId(j.id) || uid('j'),
-            date: String(j.date),
-            narration: String(j.narration || '').slice(0, 300),
-            tags: Object.assign({}, cleanTags),
-            lines
-        };
-    }) : [];
+    const journals = Array.isArray(src.journals)
+        ? src.journals.filter(j => j && typeof j === 'object' && isoRe.test(String(j.date || ''))).map(j => {
+            const cleanTags = Object.create(null);
+            if (j.tags && typeof j.tags === 'object' && !Array.isArray(j.tags)) {
+                Object.entries(j.tags).forEach(([k, v]) => {
+                    if (isSafeObjectKey(k) && typeof v === 'string') cleanTags[k] = v.slice(0, 100);
+                });
+            }
+            const lines = Array.isArray(j.lines)
+                ? j.lines.filter(l => l && typeof l === 'object').map(l => ({
+                    accountId: safeId(l.accountId),
+                    debit: Math.max(0, Number.isFinite(Number(l.debit)) ? Number(l.debit) : 0),
+                    credit: Math.max(0, Number.isFinite(Number(l.credit)) ? Number(l.credit) : 0)
+                }))
+                : [];
+            return {
+                id: safeId(j.id) || uid('j'),
+                date: String(j.date),
+                narration: String(j.narration || '').slice(0, 300),
+                tags: Object.assign({}, cleanTags),
+                lines
+            };
+        })
+        : [];
 
-    const catRules = Array.isArray(parsed?.catRules) ? parsed.catRules.filter(r => r && typeof r === 'object').map(r => ({
-        id: safeId(r.id) || uid('r'),
-        keyword: String(r.keyword || '').slice(0, 200),
-        matchType: ['contains', 'starts_with', 'exact'].includes(r.matchType) ? r.matchType : 'contains',
-        direction: ['any', 'debit', 'credit'].includes(r.direction) ? r.direction : 'any',
-        accountId: safeId(r.accountId),
-        active: r.active !== false
-    })) : [];
+    const catRules = Array.isArray(src.catRules)
+        ? src.catRules.filter(r => r && typeof r === 'object').map(r => ({
+            id: safeId(r.id) || uid('r'),
+            keyword: String(r.keyword || '').slice(0, 200),
+            matchType: ['contains', 'starts_with', 'exact'].includes(r.matchType) ? r.matchType : 'contains',
+            direction: ['any', 'debit', 'credit'].includes(r.direction) ? r.direction : 'any',
+            accountId: safeId(r.accountId),
+            active: r.active !== false
+        }))
+        : [];
 
     const learnedPatterns = {};
-    if (parsed?.learnedPatterns && typeof parsed.learnedPatterns === 'object' && !Array.isArray(parsed.learnedPatterns)) {
-        Object.entries(parsed.learnedPatterns).forEach(([k, val]) => {
+    if (src.learnedPatterns && typeof src.learnedPatterns === 'object' && !Array.isArray(src.learnedPatterns)) {
+        Object.entries(src.learnedPatterns).forEach(([k, val]) => {
             if (!isSafeObjectKey(k) || !val || typeof val !== 'object') return;
             learnedPatterns[k] = {
                 accountId: safeId(val.accountId),
@@ -1634,20 +1784,22 @@ function sanitizeImportedState(parsed) {
         });
     }
 
-    const reportingTags = Array.isArray(parsed?.reportingTags) ? parsed.reportingTags.filter(t => t && typeof t === 'object').map(t => ({
-        id: safeId(t.id) || uid('tag'),
-        name: String(t.name || 'Tag').slice(0, 60),
-        color: ['emerald', 'indigo', 'amber', 'rose', 'sky'].includes(t.color) ? t.color : 'emerald',
-        mandatory: !!t.mandatory,
-        active: t.active !== false,
-        options: Array.isArray(t.options) ? t.options.map(o => String(o).slice(0, 80)).filter(Boolean) : [],
-        defaultOption: typeof t.defaultOption === 'string' ? t.defaultOption.slice(0, 80) : ''
-    })) : [];
+    const reportingTags = Array.isArray(src.reportingTags)
+        ? src.reportingTags.filter(t => t && typeof t === 'object').map(t => ({
+            id: safeId(t.id) || uid('tag'),
+            name: String(t.name || 'Tag').slice(0, 60),
+            color: ['emerald', 'indigo', 'amber', 'rose', 'sky'].includes(t.color) ? t.color : 'emerald',
+            mandatory: !!t.mandatory,
+            active: t.active !== false,
+            options: Array.isArray(t.options) ? t.options.map(o => String(o).slice(0, 80)).filter(Boolean) : [],
+            defaultOption: typeof t.defaultOption === 'string' ? t.defaultOption.slice(0, 80) : ''
+        }))
+        : [];
 
     return {
         accounts,
         journals,
-        lockDate: isoRe.test(String(parsed?.lockDate || '')) ? String(parsed.lockDate) : '',
+        lockDate: isoRe.test(String(src.lockDate || '')) ? String(src.lockDate) : '',
         catRules,
         learnedPatterns,
         reportingTags
@@ -1656,10 +1808,11 @@ function sanitizeImportedState(parsed) {
 
 function persistState() {
     if (!currentUser) return;
+    const json = JSON.stringify(state);
     try {
-        localStorage.setItem(`ledgerflow_data_${currentUser.id}`, JSON.stringify(state));
+        localStorage.setItem(`ledgerflow_data_${currentUser.id}`, json);
     } catch (_) {
-        showToast('Device storage is full! Export a backup and clear old entries.', 'error');
+        showToast('Device storage is full. Please download a backup and clear old entries.', 'error');
     }
     if (ui.linkedFileHandle) {
         (async () => {
@@ -1673,7 +1826,9 @@ function persistState() {
 }
 
 async function encryptJsonPayload(jsonStr, passphrase) {
-    if (!(window.crypto && window.crypto.subtle)) throw new Error('Encrypted backups require Web Crypto (HTTPS or Android app).');
+    if (!(window.crypto && window.crypto.subtle)) {
+        throw new Error('Encrypted backups require Web Crypto (Android app or HTTPS).');
+    }
     const enc = new TextEncoder();
     const salt = window.crypto.getRandomValues(new Uint8Array(16));
     const iv = window.crypto.getRandomValues(new Uint8Array(12));
@@ -1699,7 +1854,9 @@ async function encryptJsonPayload(jsonStr, passphrase) {
 }
 
 async function decryptJsonPayload(envelope, passphrase) {
-    if (!(window.crypto && window.crypto.subtle)) throw new Error('Decryption requires Web Crypto (HTTPS or Android app).');
+    if (!(window.crypto && window.crypto.subtle)) {
+        throw new Error('Decryption requires Web Crypto (Android app or HTTPS).');
+    }
     const enc = new TextEncoder();
     const salt = hexToBytes(envelope.salt);
     const iv = hexToBytes(envelope.iv);
@@ -1717,21 +1874,20 @@ async function decryptJsonPayload(envelope, passphrase) {
     return new TextDecoder().decode(plainBuf);
 }
 
-// Native Android (Capacitor Filesystem + Share) & Desktop Browser Export Helper
+// Unified Native Android (Capacitor) + Desktop Browser file export helper
 async function saveOrShareFile(filename, data, mimeType, isBase64 = false) {
     const cap = window.Capacitor;
     const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
-    const Filesystem = cap?.Plugins?.Filesystem;
-    const Share = cap?.Plugins?.Share;
+    const Filesystem = cap && cap.Plugins ? cap.Plugins.Filesystem : null;
+    const Share = cap && cap.Plugins ? cap.Plugins.Share : null;
 
     if (isNative) {
         if (!Filesystem) {
-            showToast('Storage plugin missing in this APK. Rebuild via GitHub Actions.', 'error');
+            showToast('Native storage plugin missing. Rebuild APK with scripts/prepare-android.js.', 'error');
             return true;
         }
-        let savedToDocs = false;
+        let savedToDocuments = false;
         let shareUri = null;
-
         try {
             if (typeof Filesystem.requestPermissions === 'function') {
                 try { await Filesystem.requestPermissions(); } catch (_) {}
@@ -1739,10 +1895,10 @@ async function saveOrShareFile(filename, data, mimeType, isBase64 = false) {
             const docOpts = { path: `LedgerFlow/${filename}`, data, directory: 'DOCUMENTS', recursive: true };
             if (!isBase64) docOpts.encoding = 'utf8';
             const docRes = await Filesystem.writeFile(docOpts);
-            savedToDocs = true;
+            savedToDocuments = true;
             shareUri = docRes.uri;
-        } catch (err) {
-            console.warn('Documents write failed:', err);
+        } catch (docErr) {
+            console.warn('Documents write skipped, trying Cache for Share:', docErr);
         }
 
         try {
@@ -1750,13 +1906,18 @@ async function saveOrShareFile(filename, data, mimeType, isBase64 = false) {
             if (!isBase64) cacheOpts.encoding = 'utf8';
             const cacheRes = await Filesystem.writeFile(cacheOpts);
             shareUri = cacheRes.uri;
-        } catch (err) {
-            console.warn('Cache write failed:', err);
+        } catch (cacheErr) {
+            console.warn('Cache write failed:', cacheErr);
         }
 
-        if (savedToDocs) showToast(`Saved to Documents/LedgerFlow/${filename}`);
-        else if (shareUri) showToast(`Ready to share: ${filename}`);
-        else { showToast('Could not save file on device.', 'error'); return true; }
+        if (savedToDocuments) {
+            showToast(`Saved to Documents/LedgerFlow/${filename}`);
+        } else if (shareUri) {
+            showToast(`Ready to save/share: ${filename}`);
+        } else {
+            showToast('Could not save file on device storage.', 'error');
+            return true;
+        }
 
         if (Share && shareUri) {
             try {
@@ -1766,11 +1927,14 @@ async function saveOrShareFile(filename, data, mimeType, isBase64 = false) {
                     url: shareUri,
                     dialogTitle: `Save or Share ${filename}`
                 });
-            } catch (_) {}
+            } catch (_) {
+                // User dismissed share sheet; file remains saved in Documents/LedgerFlow/
+            }
         }
         return true;
     }
 
+    // Desktop / browser fallback
     let blob;
     if (isBase64) {
         const binStr = atob(data);
@@ -1796,7 +1960,12 @@ async function exportWorkbook(wb, filename) {
     const isNative = !!(cap && typeof cap.isNativePlatform === 'function' && cap.isNativePlatform());
     if (isNative) {
         const b64 = XLSX.write(wb, { bookType: 'xlsx', type: 'base64' });
-        await saveOrShareFile(filename, b64, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', true);
+        await saveOrShareFile(
+            filename,
+            b64,
+            'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+            true
+        );
     } else {
         XLSX.writeFile(wb, filename);
         showToast(`Exported ${filename}`);
@@ -1804,16 +1973,17 @@ async function exportWorkbook(wb, filename) {
 }
 
 // =====================================================================
-// 4. SAMPLE DATA & EMPTY BOOKS
+// 4. SAMPLE DATA, ACCOUNT HELPERS & BALANCES ENGINE
 // =====================================================================
 function createEmptyBooks() {
     return {
         accounts: [
-            { id: 'a_bank', code: '10100', name: 'Primary Bank Account', type: 'Asset', parentId: '', isCashAccount: true },
+            { id: 'a_bank_main', code: '10100', name: 'Primary Bank Account', type: 'Asset', parentId: '', isCashAccount: true },
             { id: 'a_cash', code: '10200', name: 'Cash in Hand', type: 'Asset', parentId: '', isCashAccount: true },
-            { id: 'a_eq', code: '30100', name: 'Opening Balance Equity', type: 'Equity', parentId: '', isCashAccount: false },
-            { id: 'a_inc', code: '40100', name: 'General Income', type: 'Income', parentId: '', isCashAccount: false },
-            { id: 'a_exp', code: '50100', name: 'General Expenses', type: 'Expense', parentId: '', isCashAccount: false }
+            { id: 'a_cc', code: '20100', name: 'Credit Card', type: 'Liability', parentId: '', isCashAccount: false },
+            { id: 'a_eq_open', code: '30000', name: 'Opening Balance Equity', type: 'Equity', parentId: '', isCashAccount: false },
+            { id: 'a_salary', code: '40000', name: 'Salary Income', type: 'Income', parentId: '', isCashAccount: false },
+            { id: 'a_misc_exp', code: '59000', name: 'General Expenses', type: 'Expense', parentId: '', isCashAccount: false }
         ],
         journals: [],
         lockDate: '',
@@ -1829,136 +1999,237 @@ function createSampleData() {
         const d = new Date(now.getFullYear(), now.getMonth() - monthsAgo, Math.min(day, 28));
         return formatDateISO(d);
     };
-    const priorFyDate = formatDateISO(new Date((now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1) - 1, 10, 15));
+    const prevFyDate = (() => {
+        const fyStartYear = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+        return `${fyStartYear - 1}-12-15`;
+    })();
+    const openDate = (() => {
+        const fyStartYear = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
+        return `${fyStartYear - 1}-04-01`;
+    })();
 
     const accounts = [
-        { id: 'a_bank_grp', code: '10000', name: 'Cash & Bank', type: 'Asset', parentId: '', isCashAccount: false },
-        { id: 'a_hdfc', code: '10100', name: 'HDFC Savings Account', type: 'Asset', parentId: 'a_bank_grp', isCashAccount: true },
-        { id: 'a_cash', code: '10200', name: 'Cash Wallet', type: 'Asset', parentId: 'a_bank_grp', isCashAccount: true },
-        { id: 'a_inv_grp', code: '12000', name: 'Investments', type: 'Asset', parentId: '', isCashAccount: false },
-        { id: 'a_mf', code: '12100', name: 'Nifty 50 Mutual Fund SIP', type: 'Asset', parentId: 'a_inv_grp', isCashAccount: false },
-
-        { id: 'a_cc', code: '20100', name: 'Credit Card Payable', type: 'Liability', parentId: '', isCashAccount: false },
-        { id: 'a_loan', code: '21100', name: 'Vehicle Loan', type: 'Liability', parentId: '', isCashAccount: false },
-
-        { id: 'a_eq', code: '30100', name: 'Opening Balance Equity', type: 'Equity', parentId: '', isCashAccount: false },
-
-        { id: 'a_sal', code: '40100', name: 'Salary Income', type: 'Income', parentId: '', isCashAccount: false },
-        { id: 'a_free', code: '40200', name: 'Freelance & Consulting', type: 'Income', parentId: '', isCashAccount: false },
-        { id: 'a_div', code: '40300', name: 'Dividends & Interest', type: 'Income', parentId: '', isCashAccount: false },
-
-        { id: 'a_rent', code: '50100', name: 'House Rent', type: 'Expense', parentId: '', isCashAccount: false },
-        { id: 'a_groc', code: '50200', name: 'Groceries & Provisions', type: 'Expense', parentId: '', isCashAccount: false },
-        { id: 'a_util', code: '50300', name: 'Utilities & Bills', type: 'Expense', parentId: '', isCashAccount: false },
-        { id: 'a_dine', code: '50400', name: 'Dining & Entertainment', type: 'Expense', parentId: '', isCashAccount: false },
-        { id: 'a_fuel', code: '50500', name: 'Transport & Fuel', type: 'Expense', parentId: '', isCashAccount: false },
-        { id: 'a_hlth', code: '50600', name: 'Healthcare', type: 'Expense', parentId: '', isCashAccount: false },
-        { id: 'a_shop', code: '50700', name: 'Shopping & Essentials', type: 'Expense', parentId: '', isCashAccount: false }
+        { id: 'a_cash_grp', code: '10000', name: 'Cash & Bank Balances', type: 'Asset', parentId: '', isCashAccount: false },
+        { id: 'a_hdfc', code: '10100', name: 'HDFC Savings Account', type: 'Asset', parentId: 'a_cash_grp', isCashAccount: true },
+        { id: 'a_cash', code: '10200', name: 'Cash in Hand', type: 'Asset', parentId: 'a_cash_grp', isCashAccount: true },
+        { id: 'a_inv_grp', code: '11000', name: 'Investments', type: 'Asset', parentId: '', isCashAccount: false },
+        { id: 'a_mf', code: '11100', name: 'Nifty 50 Index Mutual Fund', type: 'Asset', parentId: 'a_inv_grp', isCashAccount: false },
+        { id: 'a_fd', code: '11200', name: 'Fixed Deposit - SBI', type: 'Asset', parentId: 'a_inv_grp', isCashAccount: false },
+        { id: 'a_cc_grp', code: '20000', name: 'Credit Cards', type: 'Liability', parentId: '', isCashAccount: false },
+        { id: 'a_icici_cc', code: '20100', name: 'ICICI Amazon Pay Card', type: 'Liability', parentId: 'a_cc_grp', isCashAccount: false },
+        { id: 'a_loan', code: '21000', name: 'Home Loan', type: 'Liability', parentId: '', isCashAccount: false },
+        { id: 'a_eq_open', code: '30000', name: 'Opening Balance Equity', type: 'Equity', parentId: '', isCashAccount: false },
+        { id: 'a_salary', code: '40000', name: 'Salary Income', type: 'Income', parentId: '', isCashAccount: false },
+        { id: 'a_freelance', code: '41000', name: 'Freelance & Consulting', type: 'Income', parentId: '', isCashAccount: false },
+        { id: 'a_interest', code: '42000', name: 'Dividends & Interest', type: 'Income', parentId: '', isCashAccount: false },
+        { id: 'a_rent', code: '50000', name: 'Housing & Rent', type: 'Expense', parentId: '', isCashAccount: false },
+        { id: 'a_util', code: '50100', name: 'Electricity & Utilities', type: 'Expense', parentId: '', isCashAccount: false },
+        { id: 'a_food_grp', code: '51000', name: 'Food & Dining', type: 'Expense', parentId: '', isCashAccount: false },
+        { id: 'a_groc', code: '51100', name: 'Groceries', type: 'Expense', parentId: 'a_food_grp', isCashAccount: false },
+        { id: 'a_dine', code: '51200', name: 'Restaurants & Delivery', type: 'Expense', parentId: 'a_food_grp', isCashAccount: false },
+        { id: 'a_trans', code: '52000', name: 'Transport & Fuel', type: 'Expense', parentId: '', isCashAccount: false },
+        { id: 'a_health', code: '53000', name: 'Healthcare', type: 'Expense', parentId: '', isCashAccount: false },
+        { id: 'a_shop', code: '54000', name: 'Shopping & Lifestyle', type: 'Expense', parentId: '', isCashAccount: false }
     ];
 
     const reportingTags = [
-        { id: 'tag_member', name: 'Member', color: 'emerald', mandatory: false, active: true, options: ['Self', 'Family', 'Joint'], defaultOption: 'Joint' },
-        { id: 'tag_type', name: 'Category', color: 'indigo', mandatory: false, active: true, options: ['Essential', 'Lifestyle', 'Growth'], defaultOption: 'Essential' }
-    ];
-
-    const j = (id, date, narration, lines, tags = {}) => ({ id, date, narration, tags, lines });
-    const dr = (accountId, amount) => ({ accountId, debit: amount, credit: 0 });
-    const cr = (accountId, amount) => ({ accountId, debit: 0, credit: amount });
-
-    const journals = [
-        j('j_open', mkDate(3, 1), 'Opening Balance Sheet Setup', [dr('a_hdfc', 250000), dr('a_cash', 15000), dr('a_mf', 400000), cr('a_cc', 18000), cr('a_loan', 320000), cr('a_eq', 327000)], { tag_member: 'Self' }),
-        j('j_pfy1', priorFyDate, 'Prior FY Bonus Credit', [dr('a_hdfc', 35000), cr('a_sal', 35000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_pfy2', priorFyDate, 'Prior FY Annual Health Checkup', [dr('a_hlth', 6500), cr('a_hdfc', 6500)], { tag_member: 'Family', tag_type: 'Essential' }),
-
-        j('j_m2_sal', mkDate(2, 1), 'Monthly Salary Credit', [dr('a_hdfc', 115000), cr('a_sal', 115000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m2_rnt', mkDate(2, 3), 'Apartment Monthly Rent', [dr('a_rent', 24000), cr('a_hdfc', 24000)], { tag_member: 'Joint', tag_type: 'Essential' }),
-        j('j_m2_sip', mkDate(2, 5), 'ZERODHA Nifty 50 Monthly SIP', [dr('a_mf', 20000), cr('a_hdfc', 20000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m2_grc', mkDate(2, 12), 'UPI/SWIGGY INSTAMART Groceries', [dr('a_groc', 7200), cr('a_hdfc', 7200)], { tag_member: 'Joint', tag_type: 'Essential' }),
-        j('j_m2_div', mkDate(2, 18), 'Quarterly Equity Dividends', [dr('a_hdfc', 5800), cr('a_div', 5800)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m2_shp', mkDate(2, 22), 'Home Essentials & Apparel', [dr('a_shop', 6400), cr('a_cc', 6400)], { tag_member: 'Family', tag_type: 'Lifestyle' }),
-
-        j('j_m1_sal', mkDate(1, 1), 'Monthly Salary Credit', [dr('a_hdfc', 115000), cr('a_sal', 115000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m1_rnt', mkDate(1, 2), 'Apartment Monthly Rent', [dr('a_rent', 24000), cr('a_hdfc', 24000)], { tag_member: 'Joint', tag_type: 'Essential' }),
-        j('j_m1_sip', mkDate(1, 5), 'ZERODHA Nifty 50 Monthly SIP', [dr('a_mf', 20000), cr('a_hdfc', 20000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m1_frl', mkDate(1, 11), 'Advisory Consulting Invoice', [dr('a_hdfc', 22000), cr('a_free', 22000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m1_utl', mkDate(1, 14), 'NEFT/KSEB Electricity & Broadband', [dr('a_util', 3250), cr('a_hdfc', 3250)], { tag_member: 'Joint', tag_type: 'Essential' }),
-        j('j_m1_ccp', mkDate(1, 17), 'Credit Card Bill Settlement', [dr('a_cc', 18000), cr('a_hdfc', 18000)], { tag_member: 'Joint' }),
-        j('j_m1_ful', mkDate(1, 21), 'Fuel & Metro Recharge', [dr('a_fuel', 3900), cr('a_cash', 3900)], { tag_member: 'Self', tag_type: 'Essential' }),
-
-        j('j_m0_sal', mkDate(0, 1), 'Monthly Salary Credit', [dr('a_hdfc', 115000), cr('a_sal', 115000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m0_rnt', mkDate(0, 2), 'Apartment Monthly Rent', [dr('a_rent', 24000), cr('a_hdfc', 24000)], { tag_member: 'Joint', tag_type: 'Essential' }),
-        j('j_m0_sip', mkDate(0, 4), 'ZERODHA Nifty 50 Monthly SIP', [dr('a_mf', 20000), cr('a_hdfc', 20000)], { tag_member: 'Self', tag_type: 'Growth' }),
-        j('j_m0_grc', mkDate(0, 6), 'UPI/SWIGGY INSTAMART Groceries', [dr('a_groc', 6800), cr('a_hdfc', 6800)], { tag_member: 'Joint', tag_type: 'Essential' }),
-        j('j_m0_utl', mkDate(0, 8), 'NEFT/KSEB Electricity Bill', [dr('a_util', 2850), cr('a_hdfc', 2850)], { tag_member: 'Joint', tag_type: 'Essential' }),
-        j('j_m0_din', mkDate(0, 12), 'Weekend Family Dinner', [dr('a_dine', 2650), cr('a_cc', 2650)], { tag_member: 'Family', tag_type: 'Lifestyle' })
+        { id: 'tag_member', name: 'Member', color: 'emerald', mandatory: false, active: true, options: ['Self', 'Spouse', 'Joint'], defaultOption: 'Self' },
+        { id: 'tag_prop', name: 'Property', color: 'indigo', mandatory: false, active: true, options: ['Primary Home', 'Rental Flat', 'General'], defaultOption: 'General' }
     ];
 
     const catRules = [
-        { id: 'r_swiggy', keyword: 'SWIGGY', matchType: 'contains', direction: 'debit', accountId: 'a_groc', active: true },
+        { id: 'r_swiggy', keyword: 'SWIGGY', matchType: 'contains', direction: 'debit', accountId: 'a_dine', active: true },
         { id: 'r_kseb', keyword: 'KSEB', matchType: 'contains', direction: 'debit', accountId: 'a_util', active: true },
-        { id: 'r_zerodha', keyword: 'ZERODHA', matchType: 'contains', direction: 'debit', accountId: 'a_mf', active: true },
-        { id: 'r_interest', keyword: 'INTEREST CREDIT', matchType: 'contains', direction: 'credit', accountId: 'a_div', active: true }
+        { id: 'r_sip', keyword: 'ZERODHA', matchType: 'contains', direction: 'debit', accountId: 'a_mf', active: true },
+        { id: 'r_int', keyword: 'INTEREST CREDIT', matchType: 'contains', direction: 'credit', accountId: 'a_interest', active: true }
     ];
 
-    return { accounts, journals, lockDate: '', catRules, learnedPatterns: {}, reportingTags };
+    const journals = [
+        {
+            id: 'j_open', date: openDate, narration: 'Opening Balances',
+            tags: { tag_member: 'Joint', tag_prop: 'General' },
+            lines: [
+                { accountId: 'a_hdfc', debit: 185000, credit: 0 },
+                { accountId: 'a_cash', debit: 15000, credit: 0 },
+                { accountId: 'a_fd', debit: 300000, credit: 0 },
+                { accountId: 'a_mf', debit: 250000, credit: 0 },
+                { accountId: 'a_eq_open', debit: 0, credit: 750000 }
+            ]
+        },
+        {
+            id: 'j_prev_fy', date: prevFyDate, narration: 'Prior FY Advisory Retainer',
+            tags: { tag_member: 'Self', tag_prop: 'General' },
+            lines: [
+                { accountId: 'a_hdfc', debit: 45000, credit: 0 },
+                { accountId: 'a_freelance', debit: 0, credit: 45000 }
+            ]
+        },
+        {
+            id: 'j_m2_sal', date: mkDate(2, 1), narration: 'Monthly Salary Credit',
+            tags: { tag_member: 'Self', tag_prop: 'General' },
+            lines: [{ accountId: 'a_hdfc', debit: 120000, credit: 0 }, { accountId: 'a_salary', debit: 0, credit: 120000 }]
+        },
+        {
+            id: 'j_m2_rent', date: mkDate(2, 3), narration: 'Apartment Monthly Rent',
+            tags: { tag_member: 'Joint', tag_prop: 'Primary Home' },
+            lines: [{ accountId: 'a_rent', debit: 24000, credit: 0 }, { accountId: 'a_hdfc', debit: 0, credit: 24000 }]
+        },
+        {
+            id: 'j_m2_sip', date: mkDate(2, 5), narration: 'ACH/ZERODHA NIFTY 50 SIP',
+            tags: { tag_member: 'Self', tag_prop: 'General' },
+            lines: [{ accountId: 'a_mf', debit: 20000, credit: 0 }, { accountId: 'a_hdfc', debit: 0, credit: 20000 }]
+        },
+        {
+            id: 'j_m2_shop', date: mkDate(2, 18), narration: 'Home Essentials & Apparel',
+            tags: { tag_member: 'Spouse', tag_prop: 'Primary Home' },
+            lines: [{ accountId: 'a_shop', debit: 7850, credit: 0 }, { accountId: 'a_icici_cc', debit: 0, credit: 7850 }]
+        },
+        {
+            id: 'j_m1_sal', date: mkDate(1, 1), narration: 'Monthly Salary Credit',
+            tags: { tag_member: 'Self', tag_prop: 'General' },
+            lines: [{ accountId: 'a_hdfc', debit: 120000, credit: 0 }, { accountId: 'a_salary', debit: 0, credit: 120000 }]
+        },
+        {
+            id: 'j_m1_rent', date: mkDate(1, 2), narration: 'Apartment Monthly Rent',
+            tags: { tag_member: 'Joint', tag_prop: 'Primary Home' },
+            lines: [{ accountId: 'a_rent', debit: 24000, credit: 0 }, { accountId: 'a_hdfc', debit: 0, credit: 24000 }]
+        },
+        {
+            id: 'j_m1_groc', date: mkDate(1, 8), narration: 'Supermarket Provisions & Groceries',
+            tags: { tag_member: 'Joint', tag_prop: 'Primary Home' },
+            lines: [{ accountId: 'a_groc', debit: 8900, credit: 0 }, { accountId: 'a_hdfc', debit: 0, credit: 8900 }]
+        },
+        {
+            id: 'j_m1_free', date: mkDate(1, 14), narration: 'UI Consulting Project Fee',
+            tags: { tag_member: 'Self', tag_prop: 'Rental Flat' },
+            lines: [{ accountId: 'a_hdfc', debit: 25000, credit: 0 }, { accountId: 'a_freelance', debit: 0, credit: 25000 }]
+        },
+        {
+            id: 'j_m1_health', date: mkDate(1, 20), narration: 'Dental Checkup & Pharmacy',
+            tags: { tag_member: 'Spouse', tag_prop: 'General' },
+            lines: [{ accountId: 'a_health', debit: 3400, credit: 0 }, { accountId: 'a_icici_cc', debit: 0, credit: 3400 }]
+        },
+        {
+            id: 'j_m0_sal', date: mkDate(0, 1), narration: 'Monthly Salary Credit',
+            tags: { tag_member: 'Self', tag_prop: 'General' },
+            lines: [{ accountId: 'a_hdfc', debit: 120000, credit: 0 }, { accountId: 'a_salary', debit: 0, credit: 120000 }]
+        },
+        {
+            id: 'j_m0_rent', date: mkDate(0, 2), narration: 'Apartment Monthly Rent',
+            tags: { tag_member: 'Joint', tag_prop: 'Primary Home' },
+            lines: [{ accountId: 'a_rent', debit: 24000, credit: 0 }, { accountId: 'a_hdfc', debit: 0, credit: 24000 }]
+        },
+        {
+            id: 'j_m0_util', date: mkDate(0, 4), narration: 'KSEB Electricity & Broadband',
+            tags: { tag_member: 'Joint', tag_prop: 'Primary Home' },
+            lines: [{ accountId: 'a_util', debit: 3450, credit: 0 }, { accountId: 'a_hdfc', debit: 0, credit: 3450 }]
+        },
+        {
+            id: 'j_m0_dine', date: mkDate(0, 6), narration: 'SWIGGY Weekend Family Dinner',
+            tags: { tag_member: 'Joint', tag_prop: 'General' },
+            lines: [{ accountId: 'a_dine', debit: 2450, credit: 0 }, { accountId: 'a_icici_cc', debit: 0, credit: 2450 }]
+        },
+        {
+            id: 'j_m0_fuel', date: mkDate(0, 9), narration: 'Fuel & Highway Toll',
+            tags: { tag_member: 'Self', tag_prop: 'General' },
+            lines: [{ accountId: 'a_trans', debit: 4200, credit: 0 }, { accountId: 'a_cash', debit: 0, credit: 4200 }]
+        }
+    ];
+
+    return {
+        accounts,
+        journals,
+        lockDate: '',
+        catRules,
+        learnedPatterns: {},
+        reportingTags
+    };
 }
 
-// =====================================================================
-// 5. PERIOD HELPERS, ACCOUNTS & DOUBLE-ENTRY ENGINE
-// =====================================================================
-function getAccountById(id) { return state.accounts.find(a => a.id === id) || null; }
-function getTagById(id) { return (state.reportingTags || []).find(t => t.id === id) || null; }
-function isDateLocked(dateStr) { return !!(state.lockDate && dateStr && dateStr <= state.lockDate); }
+function getAccountById(id) {
+    return state.accounts.find(a => a.id === id) || null;
+}
 
+function getTagById(id) {
+    return (state.reportingTags || []).find(t => t.id === id) || null;
+}
+
+// DFS hierarchical sort guarded against circular parentId links
 function getHierarchicallySortedAccounts(filterFn = null, excludeId = '') {
-    const all = state.accounts.filter(a => (!filterFn || filterFn(a)) && a.id !== excludeId);
-    const ids = new Set(all.map(a => a.id));
-    const byParent = {};
-    all.forEach(a => {
-        const pid = (a.parentId && ids.has(a.parentId)) ? a.parentId : '__root__';
-        if (!byParent[pid]) byParent[pid] = [];
-        byParent[pid].push(a);
+    const allowed = state.accounts.filter(a => (!excludeId || a.id !== excludeId) && (!filterFn || filterFn(a)));
+    const allowedIds = new Set(allowed.map(a => a.id));
+    const childrenMap = new Map();
+    const roots = [];
+
+    allowed.forEach(a => {
+        if (!a.parentId || !allowedIds.has(a.parentId) || a.parentId === a.id) {
+            roots.push(a);
+        } else {
+            if (!childrenMap.has(a.parentId)) childrenMap.set(a.parentId, []);
+            childrenMap.get(a.parentId).push(a);
+        }
     });
-    Object.values(byParent).forEach(arr => arr.sort((x, y) => x.code.localeCompare(y.code)));
+
+    roots.sort((a, b) => a.code.localeCompare(b.code));
     const result = [];
-    const walk = (pid, depth) => {
-        (byParent[pid] || []).forEach(acc => {
-            result.push({ acc, isSub: depth > 0, depth });
-            walk(acc.id, depth + 1);
-        });
-    };
-    walk('__root__', 0);
+    const visited = new Set();
+
+    function walk(node, isSub) {
+        if (visited.has(node.id)) return;
+        visited.add(node.id);
+        result.push({ acc: node, isSub });
+        const kids = (childrenMap.get(node.id) || []).sort((a, b) => a.code.localeCompare(b.code));
+        kids.forEach(k => walk(k, true));
+    }
+
+    roots.forEach(r => walk(r, false));
+    // Include any isolated cycle nodes safely
+    allowed.forEach(a => { if (!visited.has(a.id)) walk(a, false); });
     return result;
 }
 
 function computeBalances(start = null, end = null, tagSlice = null) {
-    const res = {};
-    state.accounts.forEach(a => { res[a.id] = { dr: 0, cr: 0, net: 0 }; });
+    const map = {};
+    state.accounts.forEach(a => {
+        map[a.id] = { dr: 0, cr: 0, net: 0 };
+    });
+
     state.journals.forEach(j => {
         if (start && j.date < start) return;
         if (end && j.date > end) return;
         if (tagSlice && tagSlice.tagId) {
-            const jVal = j.tags ? j.tags[tagSlice.tagId] : '';
+            const jVal = j.tags ? (j.tags[tagSlice.tagId] || '') : '';
             if (tagSlice.value === '__untagged__' ? !!jVal : jVal !== tagSlice.value) return;
         }
         j.lines.forEach(l => {
-            if (!res[l.accountId]) return;
-            res[l.accountId].dr += Number(l.debit) || 0;
-            res[l.accountId].cr += Number(l.credit) || 0;
+            if (!map[l.accountId]) map[l.accountId] = { dr: 0, cr: 0, net: 0 };
+            map[l.accountId].dr += Number(l.debit) || 0;
+            map[l.accountId].cr += Number(l.credit) || 0;
         });
     });
+
     state.accounts.forEach(a => {
-        const b = res[a.id];
-        b.net = (a.type === 'Asset' || a.type === 'Expense') ? (b.dr - b.cr) : (b.cr - b.dr);
+        const entry = map[a.id];
+        if (a.type === 'Asset' || a.type === 'Expense') {
+            entry.net = entry.dr - entry.cr;
+        } else {
+            entry.net = entry.cr - entry.dr;
+        }
     });
-    return res;
+    return map;
 }
 
+// =====================================================================
+// 5. PERIOD PRESET & DATE RANGE ENGINE (SYNCED ACROSS HEADER & REPORTS)
+// =====================================================================
 function computePresetDates(mode) {
     const now = new Date();
     let start = null, end = null, label = 'All Time';
+
     if (mode === 'today') {
-        start = formatDateISO(now); end = start; label = `Today (${formatDateDisplay(start)})`;
+        start = formatDateISO(now);
+        end = start;
+        label = `Today (${formatDateDisplay(start)})`;
     } else if (mode === 'this_month') {
         start = formatDateISO(new Date(now.getFullYear(), now.getMonth(), 1));
         end = formatDateISO(new Date(now.getFullYear(), now.getMonth() + 1, 0));
@@ -1972,264 +2243,426 @@ function computePresetDates(mode) {
         const qStartMonth = Math.floor(now.getMonth() / 3) * 3;
         start = formatDateISO(new Date(now.getFullYear(), qStartMonth, 1));
         end = formatDateISO(new Date(now.getFullYear(), qStartMonth + 3, 0));
-        label = `Q${Math.floor(qStartMonth / 3) + 1} ${now.getFullYear()}`;
+        const qNum = Math.floor(now.getMonth() / 3) + 1;
+        label = `Q${qNum} ${now.getFullYear()} (${formatDateDisplay(start)} – ${formatDateDisplay(end)})`;
     } else if (mode === 'this_fy') {
         const fyYear = now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1;
-        start = `${fyYear}-04-01`; end = `${fyYear + 1}-03-31`;
-        label = `FY ${fyYear}–${String(fyYear + 1).slice(-2)}`;
+        start = `${fyYear}-04-01`;
+        end = `${fyYear + 1}-03-31`;
+        label = `FY ${fyYear}–${String(fyYear + 1).slice(-2)} (Apr ${fyYear} – Mar ${fyYear + 1})`;
     } else if (mode === 'last_fy') {
         const fyYear = (now.getMonth() >= 3 ? now.getFullYear() : now.getFullYear() - 1) - 1;
-        start = `${fyYear}-04-01`; end = `${fyYear + 1}-03-31`;
-        label = `FY ${fyYear}–${String(fyYear + 1).slice(-2)}`;
+        start = `${fyYear}-04-01`;
+        end = `${fyYear + 1}-03-31`;
+        label = `FY ${fyYear}–${String(fyYear + 1).slice(-2)} (Apr ${fyYear} – Mar ${fyYear + 1})`;
     }
     return { start, end, label };
 }
 
+function getPeriodRange() {
+    const mode = ui.periodPreset || 'all_time';
+    if (mode === 'custom') {
+        const start = ui.periodStart || null;
+        const end = ui.periodEnd || null;
+        const invalidRange = !!(start && end && start > end);
+        const label = (start || end)
+            ? `${start ? formatDateDisplay(start) : 'Beginning'} – ${end ? formatDateDisplay(end) : 'Present'}`
+            : 'All Time';
+        return { start, end, label, mode, invalidRange };
+    }
+    const res = computePresetDates(mode);
+    return { start: res.start, end: res.end, label: res.label, mode, invalidRange: false };
+}
+
 function syncPeriodInputsToUI() {
-    const globalSel = document.getElementById('globalPeriodFilter');
-    const repSel = document.getElementById('repPeriodPreset');
+    const gSel = document.getElementById('globalPeriodFilter');
+    const cBox = document.getElementById('customPeriodInputs');
     const gStart = document.getElementById('periodStartInput');
     const gEnd = document.getElementById('periodEndInput');
+    const rSel = document.getElementById('repPeriodPreset');
     const rStart = document.getElementById('repStartDate');
     const rEnd = document.getElementById('repEndDate');
-    if (!globalSel || !repSel) return;
-    const mode = globalSel.value;
-    repSel.value = mode;
-    document.getElementById('customPeriodInputs').classList.toggle('hidden', mode !== 'custom');
-    if (mode !== 'custom') {
-        const { start, end } = computePresetDates(mode);
-        gStart.value = start || ''; gEnd.value = end || '';
-        rStart.value = start || ''; rEnd.value = end || '';
-    } else {
-        rStart.value = gStart.value || ''; rEnd.value = gEnd.value || '';
-    }
+
+    const { start, end, mode } = getPeriodRange();
+    if (gSel) gSel.value = mode;
+    if (rSel) rSel.value = mode;
+    if (cBox) cBox.classList.toggle('hidden', mode !== 'custom');
+    if (gStart) gStart.value = start || '';
+    if (gEnd) gEnd.value = end || '';
+    if (rStart) rStart.value = start || '';
+    if (rEnd) rEnd.value = end || '';
 }
 
 function handleGlobalPeriodChange() {
     const mode = document.getElementById('globalPeriodFilter').value;
+    ui.periodPreset = mode;
     if (mode === 'custom') {
-        const gStart = document.getElementById('periodStartInput');
-        const gEnd = document.getElementById('periodEndInput');
-        if (!gStart.value && !gEnd.value) {
+        if (!ui.periodStart && !ui.periodEnd) {
             const def = computePresetDates('this_month');
-            gStart.value = def.start; gEnd.value = def.end;
+            ui.periodStart = def.start;
+            ui.periodEnd = def.end;
         }
+    } else {
+        const res = computePresetDates(mode);
+        ui.periodStart = res.start || '';
+        ui.periodEnd = res.end || '';
     }
     syncPeriodInputsToUI();
     renderActiveTab();
 }
+
 function onCustomGlobalDateChange() {
-    document.getElementById('globalPeriodFilter').value = 'custom';
+    ui.periodPreset = 'custom';
+    ui.periodStart = document.getElementById('periodStartInput').value || '';
+    ui.periodEnd = document.getElementById('periodEndInput').value || '';
     syncPeriodInputsToUI();
     renderActiveTab();
 }
+
 function onReportPresetChange() {
-    document.getElementById('globalPeriodFilter').value = document.getElementById('repPeriodPreset').value;
-    handleGlobalPeriodChange();
-}
-function applyReportCustomDates() {
-    const s = document.getElementById('repStartDate').value;
-    const e = document.getElementById('repEndDate').value;
-    document.getElementById('globalPeriodFilter').value = 'custom';
-    document.getElementById('periodStartInput').value = s;
-    document.getElementById('periodEndInput').value = e;
-    document.getElementById('repPeriodPreset').value = 'custom';
-    document.getElementById('customPeriodInputs').classList.remove('hidden');
-    renderActiveTab();
-}
-function resetReportPeriod() {
-    document.getElementById('globalPeriodFilter').value = 'all_time';
-    syncPeriodInputsToUI();
-    renderActiveTab();
-}
-function stepReportPeriod(delta) {
     const mode = document.getElementById('repPeriodPreset').value;
-    const rStart = document.getElementById('repStartDate').value;
-    const rEnd = document.getElementById('repEndDate').value;
-    let newStart, newEnd;
-    if (mode === 'this_fy' || mode === 'last_fy') {
-        const curFy = rStart ? Number(rStart.slice(0, 4)) : (new Date().getMonth() >= 3 ? new Date().getFullYear() : new Date().getFullYear() - 1);
-        const nf = curFy + delta;
-        newStart = `${nf}-04-01`; newEnd = `${nf + 1}-03-31`;
-    } else if (mode === 'this_quarter') {
-        const base = rStart ? new Date(rStart + 'T00:00:00') : new Date();
-        const qs = new Date(base.getFullYear(), Math.floor(base.getMonth() / 3) * 3 + delta * 3, 1);
-        newStart = formatDateISO(qs);
-        newEnd = formatDateISO(new Date(qs.getFullYear(), qs.getMonth() + 3, 0));
-    } else if (mode === 'custom' && rStart && rEnd) {
-        const sd = new Date(rStart + 'T00:00:00');
-        const ed = new Date(rEnd + 'T00:00:00');
-        const whole = sd.getDate() === 1 && ed.getDate() === new Date(ed.getFullYear(), ed.getMonth() + 1, 0).getDate();
-        if (whole) {
-            const span = (ed.getFullYear() - sd.getFullYear()) * 12 + (ed.getMonth() - sd.getMonth()) + 1;
-            const ns = new Date(sd.getFullYear(), sd.getMonth() + span * delta, 1);
-            newStart = formatDateISO(ns);
-            newEnd = formatDateISO(new Date(ns.getFullYear(), ns.getMonth() + span, 0));
-        } else {
-            const days = Math.round((ed - sd) / 86400000) + 1;
-            sd.setDate(sd.getDate() + days * delta);
-            ed.setDate(ed.getDate() + days * delta);
-            newStart = formatDateISO(sd); newEnd = formatDateISO(ed);
+    ui.periodPreset = mode;
+    if (mode === 'custom') {
+        if (!ui.periodStart && !ui.periodEnd) {
+            const def = computePresetDates('this_month');
+            ui.periodStart = def.start;
+            ui.periodEnd = def.end;
         }
     } else {
-        const base = rStart ? new Date(rStart + 'T00:00:00') : new Date();
-        const ns = new Date(base.getFullYear(), base.getMonth() + delta, 1);
-        newStart = formatDateISO(ns);
-        newEnd = formatDateISO(new Date(ns.getFullYear(), ns.getMonth() + 1, 0));
+        const res = computePresetDates(mode);
+        ui.periodStart = res.start || '';
+        ui.periodEnd = res.end || '';
     }
-    document.getElementById('repStartDate').value = newStart;
-    document.getElementById('repEndDate').value = newEnd;
-    applyReportCustomDates();
+    syncPeriodInputsToUI();
+    renderActiveTab();
 }
 
-function getPeriodRange() {
-    const mode = document.getElementById('globalPeriodFilter').value;
-    if (mode !== 'custom') {
-        const { start, end, label } = computePresetDates(mode);
-        return { start, end, label, mode, invalidRange: false };
-    }
-    const start = document.getElementById('periodStartInput').value || null;
-    const end = document.getElementById('periodEndInput').value || null;
-    const invalidRange = !!(start && end && start > end);
-    const label = (start || end)
-        ? `${start ? formatDateDisplay(start) : 'Beginning'} to ${end ? formatDateDisplay(end) : 'Present'}`
-        : 'All Time';
-    return { start, end, label, mode, invalidRange };
+function applyReportCustomDates() {
+    ui.periodPreset = 'custom';
+    ui.periodStart = document.getElementById('repStartDate').value || '';
+    ui.periodEnd = document.getElementById('repEndDate').value || '';
+    syncPeriodInputsToUI();
+    renderActiveTab();
 }
 
-function updateHeaderLockPill() {
-    const pill = document.getElementById('headerLockPill');
-    if (!pill) return;
-    if (state.lockDate) {
-        pill.textContent = `🔒 Locked ≤ ${formatDateDisplay(state.lockDate)}`;
-        pill.className = 'hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-100 text-amber-800 border border-amber-200';
+function resetReportPeriod() {
+    ui.periodPreset = 'all_time';
+    ui.periodStart = '';
+    ui.periodEnd = '';
+    syncPeriodInputsToUI();
+    renderActiveTab();
+}
+
+function stepReportPeriod(direction) {
+    const { start, end, mode } = getPeriodRange();
+    if (!start || !end || mode === 'all_time') {
+        const base = computePresetDates('this_month');
+        const [y, m] = base.start.split('-').map(Number);
+        const target = new Date(y, m - 1 + direction, 1);
+        ui.periodPreset = 'custom';
+        ui.periodStart = formatDateISO(new Date(target.getFullYear(), target.getMonth(), 1));
+        ui.periodEnd = formatDateISO(new Date(target.getFullYear(), target.getMonth() + 1, 0));
     } else {
-        pill.textContent = '🔓 Unlocked';
-        pill.className = 'hidden sm:inline-flex items-center px-2 py-1 rounded-lg text-[11px] font-semibold bg-slate-100 text-slate-600 hover:bg-slate-200';
+        const [sy, sm, sd] = start.split('-').map(Number);
+        const [ey, em, ed] = end.split('-').map(Number);
+        const sDate = new Date(sy, sm - 1, sd);
+        const eDate = new Date(ey, em - 1, ed);
+        const spanDays = Math.round((eDate - sDate) / 86400000) + 1;
+
+        const isFullMonth = sd === 1 && ed === new Date(ey, em, 0).getDate() && sy === ey && sm === em;
+        const isFullFy = sm === 4 && sd === 1 && em === 3 && ed === 31 && ey === sy + 1;
+        const isQuarter = mode === 'this_quarter' || (sd === 1 && ((em - sm + 12) % 12) === 2 && ed === new Date(ey, em, 0).getDate());
+
+        if (isFullMonth) {
+            const ns = new Date(sy, sm - 1 + direction, 1);
+            ui.periodStart = formatDateISO(ns);
+            ui.periodEnd = formatDateISO(new Date(ns.getFullYear(), ns.getMonth() + 1, 0));
+        } else if (isFullFy) {
+            ui.periodStart = `${sy + direction}-04-01`;
+            ui.periodEnd = `${ey + direction}-03-31`;
+        } else if (isQuarter) {
+            const ns = new Date(sy, sm - 1 + (direction * 3), 1);
+            ui.periodStart = formatDateISO(ns);
+            ui.periodEnd = formatDateISO(new Date(ns.getFullYear(), ns.getMonth() + 3, 0));
+        } else {
+            const ns = new Date(sDate.getTime() + direction * spanDays * 86400000);
+            const ne = new Date(eDate.getTime() + direction * spanDays * 86400000);
+            ui.periodStart = formatDateISO(ns);
+            ui.periodEnd = formatDateISO(ne);
+        }
+        ui.periodPreset = 'custom';
     }
+    syncPeriodInputsToUI();
+    renderActiveTab();
 }
 
 // =====================================================================
-// 6. SEARCHABLE ACCOUNT SELECT COMPONENT (PORTAL)
+// 6. SEARCHABLE ACCOUNT SELECT COMPONENT (MOBILE MODAL + DESKTOP POPOVER)
 // =====================================================================
 const AccountSearchSelect = (() => {
     let activeHost = null;
+    let lastOpenTs = 0;
+    let prevBodyOverflow = '';
+
     const portal = () => document.getElementById('assDropdownPortal');
+    const backdrop = () => document.getElementById('assBackdrop');
+    const titleEl = () => document.getElementById('assModalTitle');
     const searchInput = () => document.getElementById('assSearchInput');
+    const searchClearBtn = () => document.getElementById('assSearchClearBtn');
+    const hideKbBtn = () => document.getElementById('assHideKbBtn');
+    const closeBtn = () => document.getElementById('assCloseBtn');
     const listEl = () => document.getElementById('assOptionsList');
 
-    function mount(host, opts = {}) {
-        if (!host) return;
-        const cfg = {
-            value: opts.value || '',
-            placeholder: opts.placeholder || 'Select account...',
-            allowClear: !!opts.allowClear,
-            allowCreate: opts.allowCreate !== false,
-            compact: !!opts.compact,
-            disabled: !!opts.disabled,
-            defaultCreateType: opts.defaultCreateType || 'Expense',
-            getItems: opts.getItems || (() => getHierarchicallySortedAccounts()),
-            onChange: opts.onChange || (() => {})
-        };
+    function isMobileViewport() {
+        return window.innerWidth < 640;
+    }
 
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.disabled = cfg.disabled;
-        btn.className = `w-full flex items-center justify-between gap-2 text-left bg-slate-50 border border-slate-300 rounded-lg ${cfg.compact ? 'px-2 py-1.5 text-[11px]' : 'px-3 py-2 text-xs'} text-slate-800 hover:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500 disabled:opacity-50`;
-        host.innerHTML = '';
-        host.appendChild(btn);
+    // Keep the picker pinned inside the visible viewport above the Android soft keyboard
+    function positionPortal(host) {
+        const p = portal();
+        if (!p || !host || !host._accountSelect) return;
+        const vv = window.visualViewport;
+        const vh = vv ? vv.height : window.innerHeight;
+        const vTop = vv ? vv.offsetTop : 0;
 
-        const updateLabel = () => {
-            const acc = getAccountById(cfg.value);
-            btn.innerHTML = acc
-                ? `<span class="truncate"><span class="font-mono text-slate-400 mr-1">${escapeHtml(acc.code)}</span>${escapeHtml(acc.name)}</span><span class="text-slate-400 text-[10px]">▾</span>`
-                : `<span class="text-slate-400 truncate">${escapeHtml(cfg.placeholder)}</span><span class="text-slate-400 text-[10px]">▾</span>`;
-        };
-        updateLabel();
+        if (isMobileViewport()) {
+            const bd = backdrop();
+            if (bd) bd.classList.remove('hidden');
+            const topPx = Math.max(12, Math.round(vTop + 12));
+            const maxH = Math.max(200, Math.round(vh - 24));
+            p.style.left = '12px';
+            p.style.right = '12px';
+            p.style.width = 'auto';
+            p.style.bottom = '';
+            p.style.top = `${topPx}px`;
+            p.style.height = `${maxH}px`;
+            p.style.maxHeight = `${maxH}px`;
+            return;
+        }
 
-        btn.addEventListener('click', (e) => {
-            e.stopPropagation();
-            if (cfg.disabled) return;
-            if (activeHost === host) { close(); return; }
-            open(host);
-        });
-
-        host._accountSelect = {
-            cfg,
-            btn,
-            getValue: () => cfg.value,
-            setValue: (v, silent = false) => {
-                cfg.value = v || '';
-                updateLabel();
-                if (!silent) cfg.onChange(cfg.value);
-            },
-            refresh: updateLabel
-        };
+        const bd = backdrop();
+        if (bd) bd.classList.add('hidden');
+        p.style.height = '';
+        const rect = host._accountSelect.btn.getBoundingClientRect();
+        const spaceBelow = vh - (rect.bottom - vTop);
+        const width = Math.max(260, Math.min(380, rect.width));
+        let left = Math.min(rect.left, window.innerWidth - width - 12);
+        if (left < 12) left = 12;
+        p.style.right = '';
+        p.style.width = `${width}px`;
+        p.style.left = `${left}px`;
+        p.style.maxHeight = '20rem';
+        if (spaceBelow < 260 && rect.top > 260) {
+            p.style.top = '';
+            p.style.bottom = `${window.innerHeight - rect.top + 4}px`;
+        } else {
+            p.style.bottom = '';
+            p.style.top = `${rect.bottom + 4}px`;
+        }
     }
 
     function open(host) {
-        activeHost = host;
-        const p = portal();
-        const rect = host._accountSelect.btn.getBoundingClientRect();
-        const spaceBelow = window.innerHeight - rect.bottom;
-        const width = Math.max(240, Math.min(360, rect.width));
-        let left = Math.min(rect.left, window.innerWidth - width - 12);
-        if (left < 12) left = 12;
-        p.style.width = `${width}px`;
-        p.style.left = `${left}px`;
-        if (spaceBelow < 240 && rect.top > 240) {
-            p.style.top = ''; p.style.bottom = `${window.innerHeight - rect.top + 4}px`;
-        } else {
-            p.style.bottom = ''; p.style.top = `${rect.bottom + 4}px`;
+        if (!host || !host._accountSelect || host._accountSelect.cfg.disabled) return;
+        if (activeHost === host && !portal().classList.contains('hidden')) {
+            close();
+            return;
         }
-        p.classList.remove('hidden');
+        activeHost = host;
+        lastOpenTs = Date.now();
+        if (isMobileViewport()) {
+            prevBodyOverflow = document.body.style.overflow;
+            document.body.style.overflow = 'hidden';
+        }
+        const t = titleEl();
+        if (t) t.textContent = host._accountSelect.cfg.modalTitle || 'Select Account';
+        portal().classList.remove('hidden');
+        positionPortal(host);
         searchInput().value = '';
+        const cb = searchClearBtn(); if (cb) cb.classList.add('hidden');
+        const hb = hideKbBtn(); if (hb) hb.classList.add('hidden');
         renderList('');
-        setTimeout(() => searchInput().focus(), 10);
+        listEl().scrollTop = 0;
+
+        // Only auto-focus search on desktop non-touch devices so Android keyboard never conflicts on open
+        const isTouch = isMobileViewport() || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+        if (!isTouch) {
+            setTimeout(() => { if (activeHost === host) searchInput().focus(); }, 20);
+        }
     }
 
     function renderList(query) {
-        if (!activeHost) return;
+        if (!activeHost || !activeHost._accountSelect) return;
         const cfg = activeHost._accountSelect.cfg;
-        const q = query.trim().toLowerCase();
+        const q = String(query || '').trim().toLowerCase();
         const items = cfg.getItems().filter(({ acc }) =>
             !q || `${acc.code} ${acc.name} ${acc.type}`.toLowerCase().includes(q)
         );
         let html = '';
         if (cfg.allowClear && cfg.value) {
-            html += `<button type="button" data-ass-action="clear" class="w-full text-left px-3 py-2 text-rose-600 hover:bg-rose-50 font-semibold">— Clear selection —</button>`;
+            html += `<button type="button" data-ass-action="clear" class="w-full text-left px-4 sm:px-3 py-3 sm:py-2 text-rose-600 hover:bg-rose-50 font-semibold">— Clear selection —</button>`;
         }
         html += items.map(({ acc, isSub }) => `
-            <button type="button" data-acc-id="${escapeHtml(acc.id)}" class="w-full text-left px-3 py-2 hover:bg-emerald-50 flex items-center justify-between gap-2 ${cfg.value === acc.id ? 'bg-emerald-50 font-bold text-emerald-900' : 'text-slate-700'}">
-                <span class="truncate ${isSub ? 'pl-3' : ''}"><span class="font-mono text-slate-400 mr-1.5">${escapeHtml(acc.code)}</span>${escapeHtml(acc.name)}</span>
-                <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(acc.type)}</span>
+            <button type="button" data-acc-id="${escapeHtml(acc.id)}" class="w-full text-left px-4 sm:px-3 py-3 sm:py-2 hover:bg-emerald-50 active:bg-emerald-100 flex items-center justify-between gap-2 ${cfg.value === acc.id ? 'bg-emerald-50 font-bold text-emerald-900' : 'text-slate-800'}">
+                <span class="truncate ${isSub ? 'pl-4' : ''}"><span class="font-mono text-slate-400 mr-2">${escapeHtml(acc.code)}</span>${escapeHtml(acc.name)}</span>
+                <span class="text-[11px] sm:text-[10px] text-slate-400 shrink-0">${cfg.value === acc.id ? '✓ ' : ''}${escapeHtml(acc.type)}</span>
             </button>
         `).join('');
         if (!items.length) {
-            html += `<div class="px-3 py-3 text-slate-400 text-center">No matching accounts</div>`;
+            html += `<div class="px-4 py-6 text-slate-400 text-center">No matching accounts found</div>`;
         }
         if (cfg.allowCreate) {
-            html += `<button type="button" data-ass-action="create" class="w-full text-left px-3 py-2 text-emerald-700 hover:bg-emerald-50 font-semibold bg-slate-50">+ Create new account${query.trim() ? `: "${escapeHtml(query.trim())}"` : ''}</button>`;
+            html += `<button type="button" data-ass-action="create" class="w-full text-left px-4 sm:px-3 py-3 sm:py-2 text-emerald-700 hover:bg-emerald-50 font-semibold bg-slate-50">+ Create new account${q ? `: "${escapeHtml(query.trim())}"` : ''}</button>`;
         }
         listEl().innerHTML = html;
     }
 
     function close() {
-        portal().classList.add('hidden');
+        const inp = searchInput();
+        if (inp && document.activeElement === inp) inp.blur();
+        const p = portal(); if (p) p.classList.add('hidden');
+        const bd = backdrop(); if (bd) bd.classList.add('hidden');
+        const hb = hideKbBtn(); if (hb) hb.classList.add('hidden');
+        if (activeHost) {
+            document.body.style.overflow = prevBodyOverflow || '';
+        }
         activeHost = null;
     }
 
+    function mount(host, config = {}) {
+        if (!host) return null;
+        const cfg = {
+            value: config.value || '',
+            placeholder: config.placeholder || 'Select account...',
+            modalTitle: config.modalTitle || 'Select Account',
+            allowClear: !!config.allowClear,
+            allowCreate: config.allowCreate !== false,
+            compact: !!config.compact,
+            disabled: !!config.disabled,
+            defaultCreateType: config.defaultCreateType || 'Expense',
+            getItems: typeof config.getItems === 'function' ? config.getItems : () => getHierarchicallySortedAccounts(),
+            onChange: typeof config.onChange === 'function' ? config.onChange : null
+        };
+
+        host.innerHTML = '';
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.disabled = cfg.disabled;
+        btn.className = `w-full flex items-center justify-between gap-2 text-left bg-slate-50 border border-slate-300 rounded-lg ${cfg.compact ? 'px-2.5 py-2 sm:py-1.5 text-xs' : 'px-3 py-2.5 sm:py-2 text-xs'} focus:outline-none focus:ring-2 focus:ring-emerald-500 ${cfg.disabled ? 'opacity-50 cursor-not-allowed' : 'hover:bg-white cursor-pointer'}`;
+
+        const labelSpan = document.createElement('span');
+        labelSpan.className = 'truncate';
+        const arrowSpan = document.createElement('span');
+        arrowSpan.className = 'text-slate-400 shrink-0 text-[10px]';
+        arrowSpan.textContent = '▼';
+        btn.appendChild(labelSpan);
+        btn.appendChild(arrowSpan);
+        host.appendChild(btn);
+
+        function refresh() {
+            const acc = cfg.value ? getAccountById(cfg.value) : null;
+            if (acc) {
+                labelSpan.textContent = `${acc.code} ${acc.name}`;
+                labelSpan.className = 'truncate font-medium text-slate-900';
+            } else {
+                labelSpan.textContent = cfg.placeholder;
+                labelSpan.className = 'truncate text-slate-400';
+            }
+        }
+
+        function setValue(val, silent = false) {
+            cfg.value = val || '';
+            refresh();
+            if (!silent && cfg.onChange) cfg.onChange(cfg.value);
+        }
+
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            if (cfg.disabled) return;
+            open(host);
+        });
+
+        host._accountSelect = { btn, cfg, refresh, setValue, getValue: () => cfg.value };
+        refresh();
+        return host._accountSelect;
+    }
+
     function init() {
-        searchInput().addEventListener('input', (e) => renderList(e.target.value));
+        const p = portal();
+        const inp = searchInput();
+        if (!p || !inp) return;
+
+        p.addEventListener('click', (e) => e.stopPropagation());
+
+        inp.addEventListener('input', (e) => {
+            const val = e.target.value;
+            const cb = searchClearBtn();
+            if (cb) cb.classList.toggle('hidden', !val);
+            renderList(val);
+            listEl().scrollTop = 0;
+        });
+
+        inp.addEventListener('focus', () => {
+            if (isMobileViewport()) {
+                const hb = hideKbBtn();
+                if (hb) hb.classList.remove('hidden');
+                setTimeout(() => { if (activeHost) positionPortal(activeHost); }, 120);
+                setTimeout(() => { if (activeHost) positionPortal(activeHost); }, 350);
+            }
+        });
+
+        inp.addEventListener('blur', () => {
+            setTimeout(() => {
+                if (document.activeElement !== inp) {
+                    const hb = hideKbBtn();
+                    if (hb) hb.classList.add('hidden');
+                }
+                if (activeHost) positionPortal(activeHost);
+            }, 120);
+        });
+
+        inp.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                inp.blur();
+            }
+        });
+
+        const cb = searchClearBtn();
+        if (cb) cb.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            inp.value = '';
+            cb.classList.add('hidden');
+            renderList('');
+            listEl().scrollTop = 0;
+            inp.focus();
+        });
+
+        const hb = hideKbBtn();
+        if (hb) hb.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            inp.blur();
+            hb.classList.add('hidden');
+        });
+
+        const clb = closeBtn();
+        if (clb) clb.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            close();
+        });
+
         listEl().addEventListener('click', (e) => {
             const btn = e.target.closest('button');
-            if (!btn || !activeHost) return;
+            if (!btn || !activeHost || !activeHost._accountSelect) return;
             const host = activeHost;
             if (btn.dataset.assAction === 'clear') {
                 host._accountSelect.setValue('');
                 close();
             } else if (btn.dataset.assAction === 'create') {
-                const prefill = searchInput().value.trim();
+                const prefill = inp.value.trim();
                 const defType = host._accountSelect.cfg.defaultCreateType;
                 close();
                 openAccountModal(null, prefill, defType, (newId) => {
@@ -2240,11 +2673,30 @@ const AccountSearchSelect = (() => {
                 close();
             }
         });
+
+        const bd = backdrop();
+        if (bd) bd.addEventListener('click', (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            close();
+        });
+
         document.addEventListener('click', (e) => {
             if (!activeHost) return;
-            if (!portal().contains(e.target) && !activeHost.contains(e.target)) close();
+            if (Date.now() - lastOpenTs < 150) return;
+            if (isMobileViewport()) return;
+            if (!p.contains(e.target) && !activeHost.contains(e.target)) close();
         });
-        window.addEventListener('resize', close);
+
+        // Reposition (NEVER close) when Android opens/closes the soft keyboard
+        const handleViewportChange = () => {
+            if (activeHost) positionPortal(activeHost);
+        };
+        window.addEventListener('resize', handleViewportChange);
+        if (window.visualViewport) {
+            window.visualViewport.addEventListener('resize', handleViewportChange);
+            window.visualViewport.addEventListener('scroll', handleViewportChange);
+        }
     }
 
     return { mount, close, init };
@@ -2259,13 +2711,17 @@ function toggleSidebar() {
 }
 function openMobileDrawer() { document.getElementById('mobileDrawer').classList.remove('hidden'); }
 function closeMobileDrawer() { document.getElementById('mobileDrawer').classList.add('hidden'); }
-function closeModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) el.classList.add('hidden');
+}
 
 function switchTab(tab) {
     ui.activeTab = tab;
     AccountSearchSelect.close();
     document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
-    document.getElementById(`tab-${tab}`)?.classList.remove('hidden');
+    const target = document.getElementById(`tab-${tab}`);
+    if (target) target.classList.remove('hidden');
     document.getElementById('headerPageTitle').textContent = TAB_TITLES[tab] || 'LedgerFlow';
     document.querySelectorAll('.nav-btn').forEach(btn => {
         const active = btn.dataset.tab === tab;
@@ -2294,7 +2750,8 @@ function openSafetyConfirm({ title, message, detailsHtml = '', showBackupBtn = f
     document.getElementById('scTitle').textContent = title;
     document.getElementById('scMessage').textContent = message;
     const det = document.getElementById('scDetails');
-    det.innerHTML = detailsHtml; det.classList.toggle('hidden', !detailsHtml);
+    det.innerHTML = detailsHtml;
+    det.classList.toggle('hidden', !detailsHtml);
     document.getElementById('scBackupBtn').classList.toggle('hidden', !showBackupBtn);
     const wordBox = document.getElementById('scWordBox');
     const wordIn = document.getElementById('scWordInput');
@@ -2310,22 +2767,24 @@ function openSafetyConfirm({ title, message, detailsHtml = '', showBackupBtn = f
     document.getElementById('scConfirmBtn').textContent = confirmBtnText;
     document.getElementById('safetyConfirmModal').classList.remove('hidden');
 }
+
 function validateSafetyConfirmWord() {
-    if (!ui.safetyConfirm?.requireWord) return;
+    if (!ui.safetyConfirm || !ui.safetyConfirm.requireWord) return;
     const typed = document.getElementById('scWordInput').value.trim().toUpperCase();
     document.getElementById('scConfirmBtn').disabled = typed !== ui.safetyConfirm.requireWord;
 }
+
 function closeSafetyConfirm() {
     ui.safetyConfirm = null;
     closeModal('safetyConfirmModal');
 }
+
 function executeSafetyConfirm() {
-    const cb = ui.safetyConfirm?.onConfirm;
+    const cb = ui.safetyConfirm ? ui.safetyConfirm.onConfirm : null;
     closeSafetyConfirm();
     if (typeof cb === 'function') cb();
 }
 
-// Tag Pills & Form Inputs
 function renderTagPillsHtml(tags) {
     if (!tags || typeof tags !== 'object') return '';
     const colors = {
@@ -2337,8 +2796,8 @@ function renderTagPillsHtml(tags) {
     };
     return Object.entries(tags).filter(([, v]) => !!v).map(([tid, v]) => {
         const t = getTagById(tid);
-        const cls = colors[t?.color] || colors.emerald;
-        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-medium ${cls}">${escapeHtml(t?.name || tid)}: ${escapeHtml(v)}</span>`;
+        const cls = colors[t ? t.color : ''] || colors.emerald;
+        return `<span class="inline-flex items-center px-1.5 py-0.5 rounded border text-[10px] font-medium ${cls}">${escapeHtml(t ? t.name : tid)}: ${escapeHtml(v)}</span>`;
     }).join('');
 }
 
@@ -2376,8 +2835,8 @@ function renderDashboard() {
 
     let totalAssets = 0, totalLiab = 0, cashBank = 0, income = 0, expense = 0;
     state.accounts.forEach(a => {
-        const asOf = balAsOf[a.id]?.net || 0;
-        const per = balPeriod[a.id]?.net || 0;
+        const asOf = balAsOf[a.id] ? balAsOf[a.id].net : 0;
+        const per = balPeriod[a.id] ? balPeriod[a.id].net : 0;
         if (a.type === 'Asset') { totalAssets += asOf; if (a.isCashAccount) cashBank += asOf; }
         else if (a.type === 'Liability') totalLiab += asOf;
         else if (a.type === 'Income') income += per;
@@ -2398,8 +2857,10 @@ function renderDashboard() {
 
     renderDashCharts(start, end, balPeriod);
 
-    const recent = state.journals.filter(j => (!start || j.date >= start) && (!end || j.date <= end))
-        .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 6);
+    const recent = state.journals
+        .filter(j => (!start || j.date >= start) && (!end || j.date <= end))
+        .sort((a, b) => b.date.localeCompare(a.date))
+        .slice(0, 6);
     document.getElementById('dashRecentBody').innerHTML = recent.map(j => {
         const tot = j.lines.reduce((s, l) => s + (Number(l.debit) || 0), 0);
         return `<tr class="hover:bg-slate-50"><td class="py-2.5 px-4 whitespace-nowrap text-slate-500 tabular-nums">${formatDateDisplay(j.date)}</td><td class="py-2.5 px-4"><div class="font-medium text-slate-800">${escapeHtml(j.narration)}</div><div class="mt-0.5 flex flex-wrap gap-1">${renderTagPillsHtml(j.tags)}</div></td><td class="py-2.5 px-4 text-right font-semibold tabular-nums whitespace-nowrap text-slate-900">${formatCurrency(tot)}</td></tr>`;
@@ -2407,14 +2868,14 @@ function renderDashboard() {
 
     const keyAccs = state.accounts.filter(a => a.isCashAccount || a.type === 'Liability').sort((a, b) => a.code.localeCompare(b.code));
     document.getElementById('dashKeyBalances').innerHTML = keyAccs.map(a => {
-        const amt = balAsOf[a.id]?.net || 0;
+        const amt = balAsOf[a.id] ? balAsOf[a.id].net : 0;
         const isLiab = a.type === 'Liability';
         return `<div class="px-4 py-2.5 flex items-center justify-between gap-2"><div class="min-w-0"><div class="font-medium text-slate-800 truncate">${escapeHtml(a.name)}</div><div class="text-[10px] text-slate-400">${escapeHtml(a.type)}</div></div><div class="font-semibold tabular-nums ${isLiab ? 'text-amber-700' : 'text-sky-700'}">${formatCurrency(amt)}</div></div>`;
     }).join('') || '<div class="p-4 text-center text-slate-400">No liquid or liability accounts yet.</div>';
 }
 
 function renderDashCharts(start, end, balPeriod) {
-    const mode = document.getElementById('globalPeriodFilter').value;
+    const mode = ui.periodPreset || 'all_time';
     const byDay = (mode === 'this_month' || mode === 'last_month');
     document.getElementById('dashTrendSubtitle').textContent = byDay ? 'Daily Income vs Expenses & Net' : 'Monthly Income vs Expenses & Net';
 
@@ -2432,7 +2893,8 @@ function renderDashCharts(start, end, balPeriod) {
         if (inc === 0 && exp === 0) return;
         const key = byDay ? j.date : j.date.slice(0, 7);
         if (!buckets[key]) buckets[key] = { inc: 0, exp: 0 };
-        buckets[key].inc += inc; buckets[key].exp += exp;
+        buckets[key].inc += inc;
+        buckets[key].exp += exp;
     });
 
     const keys = Object.keys(buckets).sort();
@@ -2469,7 +2931,8 @@ function renderDashCharts(start, end, balPeriod) {
                 y: {
                     grid: { color: '#f1f5f9' },
                     ticks: {
-                        font: { size: 10 }, color: '#64748b',
+                        font: { size: 10 },
+                        color: '#64748b',
                         callback: v => Math.abs(v) >= 100000 ? `₹${(v / 100000).toFixed(1)}L` : Math.abs(v) >= 1000 ? `₹${(v / 1000).toFixed(0)}k` : `₹${v}`
                     }
                 }
@@ -2478,7 +2941,7 @@ function renderDashCharts(start, end, balPeriod) {
     });
 
     const expEntries = state.accounts.filter(a => a.type === 'Expense')
-        .map(a => ({ name: a.name, amt: balPeriod[a.id]?.net || 0 }))
+        .map(a => ({ name: a.name, amt: balPeriod[a.id] ? balPeriod[a.id].net : 0 }))
         .filter(x => x.amt > 0.01)
         .sort((a, b) => b.amt - a.amt);
     const totalExp = expEntries.reduce((s, x) => s + x.amt, 0);
@@ -2487,7 +2950,9 @@ function renderDashCharts(start, end, balPeriod) {
     const emptyEl = document.getElementById('dashExpenseEmpty');
     const legendEl = document.getElementById('dashExpenseLegend');
     if (!expEntries.length) {
-        emptyEl.classList.remove('hidden'); legendEl.innerHTML = ''; return;
+        emptyEl.classList.remove('hidden');
+        legendEl.innerHTML = '';
+        return;
     }
     emptyEl.classList.add('hidden');
     ui.doughnutChart = new Chart(document.getElementById('dashExpenseChart').getContext('2d'), {
@@ -2542,7 +3007,8 @@ function populateTxTagFilter() {
     (state.reportingTags || []).forEach(t => t.options.forEach(o => {
         opts += `<option value="${escapeHtml(t.id)}::${escapeHtml(o)}">${escapeHtml(t.name)}: ${escapeHtml(o)}</option>`;
     }));
-    sel.innerHTML = opts; sel.value = prev;
+    sel.innerHTML = opts;
+    sel.value = prev;
 }
 
 function populateTxAccountFilter() {
@@ -2604,7 +3070,8 @@ function clearTxFilters() {
 }
 
 function getTxDateRange() {
-    const preset = document.getElementById('txDatePreset')?.value || 'all_time';
+    const presetEl = document.getElementById('txDatePreset');
+    const preset = presetEl ? presetEl.value : 'all_time';
     let start = null, end = null, label = 'All Dates';
     if (preset === 'sync_global') {
         const g = getPeriodRange(); start = g.start; end = g.end; label = `Top Header: ${g.label}`;
@@ -2672,8 +3139,8 @@ function renderJournalRegister() {
                 <td class="py-3 px-4 text-right font-bold tabular-nums text-slate-900 text-xs whitespace-nowrap">${formatCurrency(tot)}</td>
                 <td class="py-3 px-4 text-right whitespace-nowrap">${locked
                     ? '<span class="text-[11px] text-amber-700 font-semibold">🔒 Locked</span>'
-                    : `<button type="button" onclick="openManualJournalModal('${jid}')" class="px-2 py-1 text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded">Edit</button>
-                       <button type="button" onclick="deleteJournal('${jid}')" class="px-2 py-1 text-xs text-rose-600 hover:bg-rose-50 rounded">Delete</button>`
+                    : `<button type="button" data-action="edit-journal" data-id="${jid}" class="px-2 py-1 text-xs text-slate-600 hover:text-slate-900 hover:bg-slate-100 rounded">Edit</button>
+                       <button type="button" data-action="delete-journal" data-id="${jid}" class="px-2 py-1 text-xs text-rose-600 hover:bg-rose-50 rounded">Delete</button>`
                 }</td>
             </tr>`;
     }).join('') || '<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">No journal entries match the selected date / filters.</td></tr>';
@@ -2683,9 +3150,9 @@ function renderAccountLedger() {
     const host = document.getElementById('ledgerAccountSelect');
     const items = getHierarchicallySortedAccounts();
     const prev = host._accountSelect ? host._accountSelect.getValue() : '';
-    const selectedId = (prev && items.some(i => i.acc.id === prev)) ? prev : (items[0]?.acc.id || '');
+    const selectedId = (prev && items.some(i => i.acc.id === prev)) ? prev : (items[0] ? items[0].acc.id : '');
     if (!host._accountSelect) {
-        AccountSearchSelect.mount(host, { value: selectedId, placeholder: 'Search account...', allowCreate: false, onChange: () => renderAccountLedger() });
+        AccountSearchSelect.mount(host, { value: selectedId, modalTitle: 'Select Account for Ledger', placeholder: 'Search account...', allowCreate: false, onChange: () => renderAccountLedger() });
     } else if (host._accountSelect.getValue() !== selectedId) {
         host._accountSelect.setValue(selectedId, true);
     } else {
@@ -2760,32 +3227,31 @@ function setQeMode(mode) {
     ui.qeMode = mode;
     ['expense', 'income', 'transfer'].forEach(m => {
         const b = document.getElementById(`qeBtn${m[0].toUpperCase() + m.slice(1)}`);
-        const cls = mode === m
+        b.className = mode === m
             ? `py-2 text-xs font-bold rounded-lg bg-white shadow-sm ${m === 'expense' ? 'text-rose-600' : m === 'income' ? 'text-emerald-600' : 'text-sky-700'}`
             : 'py-2 text-xs font-bold rounded-lg text-slate-600';
-        b.className = cls;
     });
     const cashList = () => getHierarchicallySortedAccounts(a => a.isCashAccount || a.type === 'Liability');
     const expList = () => getHierarchicallySortedAccounts(a => a.type === 'Expense');
     const incList = () => getHierarchicallySortedAccounts(a => a.type === 'Income');
     const allList = () => getHierarchicallySortedAccounts();
-    const defCash = cashList()[0]?.acc.id || '';
+    const defCash = cashList()[0] ? cashList()[0].acc.id : '';
 
     if (mode === 'expense') {
         document.getElementById('qePrimaryLabel').textContent = 'Expense Category (Debit)';
         document.getElementById('qeSecondaryLabel').textContent = 'Paid From (Credit)';
-        AccountSearchSelect.mount(document.getElementById('qePrimaryAccount'), { value: expList()[0]?.acc.id || '', defaultCreateType: 'Expense', getItems: expList });
-        AccountSearchSelect.mount(document.getElementById('qeSecondaryAccount'), { value: defCash, defaultCreateType: 'Asset', getItems: cashList });
+        AccountSearchSelect.mount(document.getElementById('qePrimaryAccount'), { value: expList()[0] ? expList()[0].acc.id : '', modalTitle: 'Expense Category', defaultCreateType: 'Expense', getItems: expList });
+        AccountSearchSelect.mount(document.getElementById('qeSecondaryAccount'), { value: defCash, modalTitle: 'Paid From Account', defaultCreateType: 'Asset', getItems: cashList });
     } else if (mode === 'income') {
         document.getElementById('qePrimaryLabel').textContent = 'Received Into (Debit)';
         document.getElementById('qeSecondaryLabel').textContent = 'Income Source (Credit)';
-        AccountSearchSelect.mount(document.getElementById('qePrimaryAccount'), { value: defCash, defaultCreateType: 'Asset', getItems: cashList });
-        AccountSearchSelect.mount(document.getElementById('qeSecondaryAccount'), { value: incList()[0]?.acc.id || '', defaultCreateType: 'Income', getItems: incList });
+        AccountSearchSelect.mount(document.getElementById('qePrimaryAccount'), { value: defCash, modalTitle: 'Received Into Account', defaultCreateType: 'Asset', getItems: cashList });
+        AccountSearchSelect.mount(document.getElementById('qeSecondaryAccount'), { value: incList()[0] ? incList()[0].acc.id : '', modalTitle: 'Income Source', defaultCreateType: 'Income', getItems: incList });
     } else {
         document.getElementById('qePrimaryLabel').textContent = 'To Account (Debit)';
         document.getElementById('qeSecondaryLabel').textContent = 'From Account (Credit)';
-        AccountSearchSelect.mount(document.getElementById('qePrimaryAccount'), { value: '', placeholder: 'Select destination account...', defaultCreateType: 'Asset', getItems: allList });
-        AccountSearchSelect.mount(document.getElementById('qeSecondaryAccount'), { value: defCash, defaultCreateType: 'Asset', getItems: allList });
+        AccountSearchSelect.mount(document.getElementById('qePrimaryAccount'), { value: '', modalTitle: 'To Account (Debit)', placeholder: 'Select destination account...', defaultCreateType: 'Asset', getItems: allList });
+        AccountSearchSelect.mount(document.getElementById('qeSecondaryAccount'), { value: defCash, modalTitle: 'From Account (Credit)', defaultCreateType: 'Asset', getItems: allList });
     }
 }
 
@@ -2794,8 +3260,10 @@ function submitQuickEntry(e) {
     const date = document.getElementById('qeDate').value;
     const amount = parseFloat(document.getElementById('qeAmount').value);
     const narration = document.getElementById('qeNarration').value.trim();
-    const primaryId = document.getElementById('qePrimaryAccount')._accountSelect?.getValue();
-    const secondaryId = document.getElementById('qeSecondaryAccount')._accountSelect?.getValue();
+    const pSel = document.getElementById('qePrimaryAccount')._accountSelect;
+    const sSel = document.getElementById('qeSecondaryAccount')._accountSelect;
+    const primaryId = pSel ? pSel.getValue() : '';
+    const secondaryId = sSel ? sSel.getValue() : '';
     const tags = collectTagValuesFrom('qeTagsSection');
 
     if (isDateLocked(date)) { showToast(`Period Locked: Cannot post on or before ${formatDateDisplay(state.lockDate)}.`, 'error'); return; }
@@ -2831,9 +3299,9 @@ function addMjLine(accId = '', dr = 0, cr = 0) {
     const tbody = document.getElementById('mjLinesBody');
     const rowId = uid('mjl');
     const tr = document.createElement('tr');
-    tr.innerHTML = `<td class="py-2 px-3"><div id="${rowId}"></div></td><td class="py-2 px-2"><input type="number" step="0.01" min="0" value="${dr || ''}" oninput="updateMjBalance()" class="mj-dr w-full text-right px-2 py-1.5 bg-slate-50 border border-slate-300 rounded-lg tabular-nums"></td><td class="py-2 px-2"><input type="number" step="0.01" min="0" value="${cr || ''}" oninput="updateMjBalance()" class="mj-cr w-full text-right px-2 py-1.5 bg-slate-50 border border-slate-300 rounded-lg tabular-nums"></td><td class="py-2 px-2 text-center"><button type="button" onclick="this.closest('tr').remove();updateMjBalance()" class="text-slate-400 hover:text-rose-600 font-bold">✕</button></td>`;
+    tr.innerHTML = `<td class="py-2 px-3"><div id="${rowId}" class="mj-acc-host"></div></td><td class="py-2 px-2"><input type="number" step="0.01" min="0" value="${dr || ''}" oninput="updateMjBalance()" class="mj-dr w-full text-right px-2 py-1.5 bg-slate-50 border border-slate-300 rounded-lg tabular-nums"></td><td class="py-2 px-2"><input type="number" step="0.01" min="0" value="${cr || ''}" oninput="updateMjBalance()" class="mj-cr w-full text-right px-2 py-1.5 bg-slate-50 border border-slate-300 rounded-lg tabular-nums"></td><td class="py-2 px-2 text-center"><button type="button" onclick="this.closest('tr').remove();updateMjBalance()" class="text-slate-400 hover:text-rose-600 font-bold">✕</button></td>`;
     tbody.appendChild(tr);
-    AccountSearchSelect.mount(document.getElementById(rowId), { value: accId, compact: true, placeholder: 'Select account...' });
+    AccountSearchSelect.mount(document.getElementById(rowId), { value: accId, compact: true, modalTitle: 'Journal Line Account', placeholder: 'Select account...' });
 }
 
 function updateMjBalance() {
@@ -2861,7 +3329,8 @@ function submitManualJournal(e) {
     const lines = [];
     let drSum = 0, crSum = 0;
     document.querySelectorAll('#mjLinesBody tr').forEach(tr => {
-        const accId = tr.querySelector('div[id^="mjl_"]')?. _accountSelect?.getValue();
+        const host = tr.querySelector('.mj-acc-host');
+        const accId = (host && host._accountSelect) ? host._accountSelect.getValue() : '';
         const dr = parseFloat(tr.querySelector('.mj-dr').value) || 0;
         const cr = parseFloat(tr.querySelector('.mj-cr').value) || 0;
         if (accId && Number.isFinite(dr) && Number.isFinite(cr) && (dr > 0 || cr > 0) && dr >= 0 && cr >= 0) {
@@ -2889,14 +3358,29 @@ function submitManualJournal(e) {
 function renderBankImportInit() {
     const host = document.getElementById('importTargetAccount');
     const items = () => getHierarchicallySortedAccounts(a => a.isCashAccount || a.type === 'Liability' || a.type === 'Asset');
+    const list = items();
     if (!host._accountSelect) {
-        AccountSearchSelect.mount(host, { value: items()[0]?.acc.id || '', defaultCreateType: 'Asset', getItems: items });
+        AccountSearchSelect.mount(host, {
+            value: list[0] ? list[0].acc.id : '',
+            modalTitle: 'Target Bank / Cash Account',
+            defaultCreateType: 'Asset',
+            getItems: items
+        });
     } else {
-        host._accountSelect.refresh();
+        const cur = host._accountSelect.getValue();
+        if (cur && !getAccountById(cur)) host._accountSelect.setValue(list[0] ? list[0].acc.id : '', true);
+        else host._accountSelect.refresh();
     }
+
     const bulkHost = document.getElementById('bulkContraAccount');
     if (!bulkHost._accountSelect) {
-        AccountSearchSelect.mount(bulkHost, { value: '', placeholder: 'Bulk assign contra account...' });
+        AccountSearchSelect.mount(bulkHost, {
+            value: '',
+            modalTitle: 'Bulk Contra Account',
+            placeholder: 'Bulk assign contra account...'
+        });
+    } else {
+        bulkHost._accountSelect.refresh();
     }
 }
 
@@ -2939,12 +3423,15 @@ function handleImportFileUpload(e) {
     if (!file) return;
     if (file.size > MAX_UPLOAD_BYTES) {
         showToast('File too large (max 10 MB allowed).', 'error');
-        e.target.value = ''; return;
+        e.target.value = '';
+        return;
     }
-    ui.importTargetAccountId = document.getElementById('importTargetAccount')._accountSelect?.getValue() || '';
+    const sel = document.getElementById('importTargetAccount')._accountSelect;
+    ui.importTargetAccountId = sel ? sel.getValue() : '';
     if (!ui.importTargetAccountId) {
         showToast('Select a Target Bank / Cash account first.', 'error');
-        e.target.value = ''; return;
+        e.target.value = '';
+        return;
     }
     const reader = new FileReader();
     reader.onload = (ev) => {
@@ -2989,7 +3476,7 @@ function populateImportMappingDropdowns() {
 
 function renderRawPreview() {
     const hdr = ui.importHeaders.map(h => `<th class="py-1.5 px-2 bg-slate-50 border-b border-slate-200">${escapeHtml(h)}</th>`).join('');
-    const rows = ui.importRawRows.slice(0, 3).map(r => `<tr>${ui.importHeaders.map((_, i) => `<td class="py-1.5 px-2 border-b border-slate-100">${escapeHtml(r[i] ?? '')}</td>`).join('')}</tr>`).join('');
+    const rows = ui.importRawRows.slice(0, 3).map(r => `<tr>${ui.importHeaders.map((_, i) => `<td class="py-1.5 px-2 border-b border-slate-100">${escapeHtml(r[i] !== undefined ? r[i] : '')}</td>`).join('')}</tr>`).join('');
     document.getElementById('importRawPreview').innerHTML = `<thead><tr>${hdr}</tr></thead><tbody>${rows}</tbody>`;
 }
 
@@ -3045,7 +3532,7 @@ function suggestAccountForRow(desc, isOutflow) {
         if (hit) return { accountId: r.accountId, source: 'rule', label: `Rule: ${r.keyword}` };
     }
     const pkey = normalizePatternKey(desc);
-    const lp = pkey && state.learnedPatterns?.[pkey];
+    const lp = pkey && state.learnedPatterns ? state.learnedPatterns[pkey] : null;
     if (lp && getAccountById(lp.accountId)) {
         return { accountId: lp.accountId, source: 'history', label: 'History Match' };
     }
@@ -3059,7 +3546,7 @@ function recordLearnedPattern(desc, dir, accountId) {
     const prev = state.learnedPatterns[pkey];
     state.learnedPatterns[pkey] = {
         accountId: safeId(accountId),
-        count: (prev?.count || 0) + 1,
+        count: (prev ? prev.count : 0) + 1,
         sampleNarration: String(desc || '').slice(0, 80),
         lastUsed: formatDateISO(new Date())
     };
@@ -3122,7 +3609,10 @@ function parseImportToStaging() {
         });
     });
 
-    if (!staged.length) { showToast('No valid non-zero rows found with current mapping.', 'error'); return; }
+    if (!staged.length) {
+        showToast('No valid non-zero rows found with current mapping.', 'error');
+        return;
+    }
     ui.importStagedRows = staged;
     renderBankImportInit();
     renderStagingTable();
@@ -3145,12 +3635,19 @@ function toggleAllStaging(checked) {
 }
 
 function applyBulkCategory() {
-    const val = document.getElementById('bulkContraAccount')._accountSelect?.getValue();
-    if (!val || val === ui.importTargetAccountId) { showToast('Pick a valid contra account first.', 'error'); return; }
+    const sel = document.getElementById('bulkContraAccount')._accountSelect;
+    const val = sel ? sel.getValue() : '';
+    if (!val || val === ui.importTargetAccountId) {
+        showToast('Pick a valid contra account first.', 'error');
+        return;
+    }
     let count = 0;
     ui.importStagedRows.forEach(r => {
         if (r.selected && !r.isLocked && !r.isInvalidDate) {
-            r.contraId = val; r.sugSource = 'manual'; r.sugLabel = ''; count++;
+            r.contraId = val;
+            r.sugSource = 'manual';
+            r.sugLabel = '';
+            count++;
         }
     });
     renderStagingTable();
@@ -3170,25 +3667,26 @@ function renderStagingTable() {
             : (row.contraId && row.sugSource === 'history')
             ? `<span class="px-1.5 py-0.5 rounded bg-emerald-50 text-emerald-700 font-semibold">History Match</span>`
             : `<span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">Manual</span>`;
-        const tagsHtml = activeTags.map(t => `<select data-row-idx="${i}" data-tag-id="${escapeHtml(t.id)}" class="staging-tag-sel px-1.5 py-1 bg-slate-50 border border-slate-200 rounded text-[11px]"><option value="">${escapeHtml(t.name)}</option>${t.options.map(o => `<option value="${escapeHtml(o)}" ${row.tags?.[t.id] === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}</select>`).join(' ');
+        const tagsHtml = activeTags.map(t => `<select data-row-idx="${i}" data-tag-id="${escapeHtml(t.id)}" class="staging-tag-sel px-1.5 py-1 bg-slate-50 border border-slate-200 rounded text-[11px]"><option value="">${escapeHtml(t.name)}</option>${t.options.map(o => `<option value="${escapeHtml(o)}" ${row.tags && row.tags[t.id] === o ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}</select>`).join(' ');
         return `
             <tr class="${row.isInvalidDate ? 'bg-rose-50/70' : row.isLocked ? 'bg-amber-50/50' : 'hover:bg-slate-50'}">
-                <td class="py-2 px-3"><input type="checkbox" ${row.selected ? 'checked' : ''} ${row.isLocked || row.isInvalidDate ? 'disabled' : ''} onchange="ui.importStagedRows[${i}].selected=this.checked"></td>
+                <td class="py-2 px-3"><input type="checkbox" class="staging-select-cb" data-row-idx="${i}" ${row.selected ? 'checked' : ''} ${row.isLocked || row.isInvalidDate ? 'disabled' : ''}></td>
                 <td class="py-2 px-3 whitespace-nowrap">
-                    <input type="date" value="${escapeHtml(row.date)}" onchange="onStagingDateEdit(${i}, this.value)" class="px-2 py-1 border ${row.isInvalidDate ? 'border-rose-400 bg-rose-50' : 'border-slate-200 bg-white'} rounded text-xs">
+                    <input type="date" class="staging-date-inp px-2 py-1 border ${row.isInvalidDate ? 'border-rose-400 bg-rose-50' : 'border-slate-200 bg-white'} rounded text-xs" data-row-idx="${i}" value="${escapeHtml(row.date)}">
                     ${row.isInvalidDate ? `<div class="text-[10px] text-rose-600 font-semibold mt-0.5">Invalid: "${escapeHtml(row.rawDate)}"</div>` : ''}
                 </td>
                 <td class="py-2 px-3"><div class="font-medium text-slate-800">${escapeHtml(row.desc)}</div><div class="mt-0.5 flex flex-wrap gap-1 text-[10px]">${badgeHtml}${row.isLocked ? '<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold">Locked Period</span>' : ''}${!row.isLocked && !row.isInvalidDate && row.isDup ? '<span class="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700">Possible duplicate</span>' : ''}</div></td>
                 <td class="py-2 px-3 text-right font-bold tabular-nums whitespace-nowrap ${row.isOutflow ? 'text-rose-600' : 'text-emerald-600'}">${row.isOutflow ? '-' : '+'}${formatCurrency(row.amount)}</td>
                 <td class="py-2 px-3"><div id="staging-acc-${i}"></div></td>
                 <td class="py-2 px-3"><div class="flex flex-wrap gap-1">${tagsHtml}</div></td>
-                <td class="py-2 px-3 text-right whitespace-nowrap">${row.contraId && !row.isLocked ? `<button type="button" onclick="openQuickRuleModal(${i})" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold rounded text-[11px]">+ Rule</button>` : ''}</td>
+                <td class="py-2 px-3 text-right whitespace-nowrap">${row.contraId && !row.isLocked ? `<button type="button" data-action="quick-rule" data-row-idx="${i}" class="px-2 py-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold rounded text-[11px]">+ Rule</button>` : ''}</td>
             </tr>`;
     }).join('');
 
     ui.importStagedRows.forEach((row, i) => {
         AccountSearchSelect.mount(document.getElementById(`staging-acc-${i}`), {
             value: row.contraId || '',
+            modalTitle: `Contra Account (${row.isOutflow ? 'Outflow' : 'Inflow'})`,
             placeholder: 'Search contra account...',
             allowClear: true,
             compact: true,
@@ -3216,13 +3714,14 @@ function postStagedImport() {
     const toPost = ui.importStagedRows.filter(r => r.selected && !r.isLocked && !r.isInvalidDate && !isDateLocked(r.date));
     if (!toPost.length) { showToast('No valid unlocked rows selected.', 'error'); return; }
     if (toPost.some(r => !r.contraId || !getAccountById(r.contraId) || r.contraId === ui.importTargetAccountId || !Number.isFinite(r.amount) || r.amount <= 0)) {
-        showToast('Assign a valid Contra Account to every selected row.', 'error'); return;
+        showToast('Assign a valid Contra Account to every selected row.', 'error');
+        return;
     }
     toPost.forEach(r => {
         const lines = r.isOutflow
             ? [{ accountId: r.contraId, debit: r.amount, credit: 0 }, { accountId: ui.importTargetAccountId, debit: 0, credit: r.amount }]
             : [{ accountId: ui.importTargetAccountId, debit: r.amount, credit: 0 }, { accountId: r.contraId, debit: 0, credit: r.amount }];
-        state.journals.push({ id: uid('j'), date: r.date, narration: r.desc.slice(0, 300), tags: { ...(r.tags || {}) }, lines });
+        state.journals.push({ id: uid('j'), date: r.date, narration: r.desc.slice(0, 300), tags: Object.assign({}, r.tags || {}), lines });
         recordLearnedPattern(r.desc, r.isOutflow ? 'debit' : 'credit', r.contraId);
     });
     persistState();
@@ -3254,10 +3753,10 @@ function renderAccountsTab() {
                 <td class="py-2.5 px-4 font-mono text-slate-500">${escapeHtml(acc.code)}</td>
                 <td class="py-2.5 px-4 ${isSub ? 'pl-8 text-slate-700' : 'font-semibold text-slate-900'}">${isSub ? '↳ ' : ''}${escapeHtml(acc.name)}${acc.isCashAccount ? ' <span class="ml-1 px-1.5 py-0.5 rounded bg-sky-50 text-sky-700 text-[10px] font-semibold">Cash/Bank</span>' : ''}</td>
                 <td class="py-2.5 px-4 text-slate-500">${escapeHtml(acc.type)}</td>
-                <td class="py-2.5 px-4 text-right tabular-nums font-semibold text-slate-900">${formatCurrency(bal[acc.id]?.net || 0)}</td>
+                <td class="py-2.5 px-4 text-right tabular-nums font-semibold text-slate-900">${formatCurrency(bal[acc.id] ? bal[acc.id].net : 0)}</td>
                 <td class="py-2.5 px-4 text-right whitespace-nowrap">
-                    <button type="button" onclick="openAccountModal('${aid}')" class="px-2 py-1 text-slate-600 hover:bg-slate-100 rounded">Edit</button>
-                    <button type="button" onclick="deleteAccount('${aid}')" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded">Delete</button>
+                    <button type="button" data-action="edit-account" data-id="${aid}" class="px-2 py-1 text-slate-600 hover:bg-slate-100 rounded">Edit</button>
+                    <button type="button" data-action="delete-account" data-id="${aid}" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded">Delete</button>
                 </td>
             </tr>`;
     }).join('') || '<tr><td colspan="5" class="py-8 text-center text-xs text-slate-400">No accounts found.</td></tr>';
@@ -3318,7 +3817,8 @@ function submitAccountModal(e) {
     }
     persistState();
     closeModal('accountModal');
-    const cb = ui.accountCreateCallback; ui.accountCreateCallback = null;
+    const cb = ui.accountCreateCallback;
+    ui.accountCreateCallback = null;
     if (typeof cb === 'function') cb(savedId);
     renderActiveTab();
     showToast(editId ? 'Account updated.' : 'Account created.');
@@ -3345,8 +3845,8 @@ function renderTagsAndRulesTab() {
                 <div class="flex items-center justify-between gap-2">
                     <div class="font-bold text-slate-900 text-sm">${escapeHtml(t.name)} <span class="ml-1 text-[10px] font-semibold px-1.5 py-0.5 rounded ${t.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${t.active ? 'Active' : 'Inactive'}</span>${t.mandatory ? ' <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded bg-rose-50 text-rose-700">Required</span>' : ''}</div>
                     <div class="flex gap-1">
-                        <button type="button" onclick="openTagModal('${tid}')" class="px-2 py-1 text-slate-600 hover:bg-slate-100 rounded">Edit</button>
-                        <button type="button" onclick="deleteTag('${tid}')" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded">Delete</button>
+                        <button type="button" data-action="edit-tag" data-id="${tid}" class="px-2 py-1 text-slate-600 hover:bg-slate-100 rounded">Edit</button>
+                        <button type="button" data-action="delete-tag" data-id="${tid}" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded">Delete</button>
                     </div>
                 </div>
                 <div class="flex flex-wrap gap-1">${t.options.map(o => `<span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-700">${escapeHtml(o)}${o === t.defaultOption ? ' ★' : ''}</span>`).join('')}</div>
@@ -3364,8 +3864,8 @@ function renderTagsAndRulesTab() {
                 <td class="py-2.5 px-4 text-slate-800">${acc ? `${escapeHtml(acc.code)} ${escapeHtml(acc.name)}` : '—'}</td>
                 <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded text-[10px] font-semibold ${r.active ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slate-500'}">${r.active ? 'Active' : 'Off'}</span></td>
                 <td class="py-2.5 px-4 text-right whitespace-nowrap">
-                    <button type="button" onclick="openRuleModal('${rid}')" class="px-2 py-1 text-slate-600 hover:bg-slate-100 rounded">Edit</button>
-                    <button type="button" onclick="deleteRule('${rid}')" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded">Delete</button>
+                    <button type="button" data-action="edit-rule" data-id="${rid}" class="px-2 py-1 text-slate-600 hover:bg-slate-100 rounded">Edit</button>
+                    <button type="button" data-action="delete-rule" data-id="${rid}" class="px-2 py-1 text-rose-600 hover:bg-rose-50 rounded">Delete</button>
                 </td>
             </tr>`;
     }).join('') || '<tr><td colspan="6" class="py-6 text-center text-slate-400">No rules yet.</td></tr>';
@@ -3422,11 +3922,15 @@ function openRuleModal(editId = null, prefill = null) {
     const r = editId ? (state.catRules || []).find(x => x.id === editId) : null;
     document.getElementById('ruleEditId').value = r ? r.id : '';
     document.getElementById('ruleModalTitle').textContent = r ? 'Edit Rule' : 'New Auto-Categorization Rule';
-    document.getElementById('ruleKeyword').value = r ? r.keyword : (prefill?.keyword || '');
+    document.getElementById('ruleKeyword').value = r ? r.keyword : (prefill ? prefill.keyword || '' : '');
     document.getElementById('ruleMatchType').value = r ? r.matchType : 'contains';
-    document.getElementById('ruleDirection').value = r ? r.direction : (prefill?.direction || 'any');
+    document.getElementById('ruleDirection').value = r ? r.direction : (prefill ? prefill.direction || 'any' : 'any');
     document.getElementById('ruleActive').checked = r ? r.active !== false : true;
-    AccountSearchSelect.mount(document.getElementById('ruleTargetAccount'), { value: r ? r.accountId : (prefill?.accountId || ''), placeholder: 'Select target account...' });
+    AccountSearchSelect.mount(document.getElementById('ruleTargetAccount'), {
+        value: r ? r.accountId : (prefill ? prefill.accountId || '' : ''),
+        modalTitle: 'Target Account for Rule',
+        placeholder: 'Select target account...'
+    });
     document.getElementById('ruleModal').classList.remove('hidden');
 }
 
@@ -3437,7 +3941,8 @@ function submitRuleModal(e) {
     const matchType = document.getElementById('ruleMatchType').value;
     const direction = document.getElementById('ruleDirection').value;
     const active = document.getElementById('ruleActive').checked;
-    const accountId = document.getElementById('ruleTargetAccount')._accountSelect?.getValue();
+    const sel = document.getElementById('ruleTargetAccount')._accountSelect;
+    const accountId = sel ? sel.getValue() : '';
     if (!keyword || !accountId) { showToast('Enter keyword and choose target account.', 'error'); return; }
     if (editId) {
         const r = state.catRules.find(x => x.id === editId);
@@ -3497,11 +4002,13 @@ function syncReportTagControls() {
 function onReportFilterTagChange(skipRender = false) {
     const tid = document.getElementById('reportFilterTagSelect').value;
     const vSel = document.getElementById('reportFilterTagValue');
-    if (!tid) { vSel.classList.add('hidden'); vSel.innerHTML = ''; }
-    else {
+    if (!tid) {
+        vSel.classList.add('hidden');
+        vSel.innerHTML = '';
+    } else {
         const tag = getTagById(tid);
         const prev = vSel.value;
-        vSel.innerHTML = [...(tag?.options || []).map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`), '<option value="__untagged__">Untagged</option>'].join('');
+        vSel.innerHTML = [...(tag ? tag.options : []).map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`), '<option value="__untagged__">Untagged</option>'].join('');
         if ([...vSel.options].some(op => op.value === prev)) vSel.value = prev;
         vSel.classList.remove('hidden');
     }
@@ -3516,6 +4023,7 @@ function getActiveReportTagSlice() {
 }
 
 function renderReports() {
+    syncPeriodInputsToUI();
     syncReportTagControls();
     const { start, end, label, invalidRange } = getPeriodRange();
     const isBS = ui.activeReport === 'bs';
@@ -3533,9 +4041,11 @@ function renderReports() {
     }
     errBanner.classList.add('hidden');
 
-    const hideZero = !!document.getElementById('repHideZeroRows')?.checked;
+    const hideZeroEl = document.getElementById('repHideZeroRows');
+    const hideZero = !!(hideZeroEl && hideZeroEl.checked);
     const tagSlice = getActiveReportTagSlice();
-    const tagNote = tagSlice ? ` • ${getTagById(tagSlice.tagId)?.name}: ${tagSlice.value === '__untagged__' ? 'Untagged' : tagSlice.value}` : '';
+    const tagObj = tagSlice ? getTagById(tagSlice.tagId) : null;
+    const tagNote = tagSlice ? ` • ${tagObj ? tagObj.name : tagSlice.tagId}: ${tagSlice.value === '__untagged__' ? 'Untagged' : tagSlice.value}` : '';
     const subText = isBS ? `Balance Sheet As of: ${end ? formatDateDisplay(end) : 'Latest Entry'}` : `Period: ${label}${tagNote}`;
     document.getElementById('reportSubtitle').textContent = subText;
     document.getElementById('printReportMeta').textContent = `${subText} | Printed ${formatDateDisplay(formatDateISO(new Date()))}`;
@@ -3552,7 +4062,7 @@ function buildProfitAndLossHtml(start, end, tagSlice, label, hideZero) {
     const bal = computeBalances(start, end, tagSlice);
     let totalInc = 0, totalExp = 0;
     const renderGrp = (type) => getHierarchicallySortedAccounts(a => a.type === type).map(({ acc, isSub }) => {
-        const amt = bal[acc.id]?.net || 0;
+        const amt = bal[acc.id] ? bal[acc.id].net : 0;
         if (type === 'Income') totalInc += amt; else totalExp += amt;
         if (hideZero && Math.abs(amt) < 0.005) return '';
         return `<tr class="border-b border-slate-100 text-xs"><td class="py-2 px-5 ${isSub ? 'pl-9 text-slate-600' : 'font-medium text-slate-800'}"><span class="font-mono text-slate-400 mr-2">${escapeHtml(acc.code)}</span>${escapeHtml(acc.name)}</td><td class="py-2 px-5 text-right tabular-nums">${formatCurrency(amt)}</td></tr>`;
@@ -3577,12 +4087,17 @@ function buildBalanceSheetHtml(end, hideZero) {
 
     let totalAssets = 0, totalLiab = 0, totalEq = 0, priorRet = 0, currProfit = 0;
     state.accounts.forEach(a => {
-        if (a.type === 'Income') { priorRet += balPrior[a.id]?.net || 0; currProfit += balCurrFy[a.id]?.net || 0; }
-        else if (a.type === 'Expense') { priorRet -= balPrior[a.id]?.net || 0; currProfit -= balCurrFy[a.id]?.net || 0; }
+        if (a.type === 'Income') {
+            priorRet += balPrior[a.id] ? balPrior[a.id].net : 0;
+            currProfit += balCurrFy[a.id] ? balCurrFy[a.id].net : 0;
+        } else if (a.type === 'Expense') {
+            priorRet -= balPrior[a.id] ? balPrior[a.id].net : 0;
+            currProfit -= balCurrFy[a.id] ? balCurrFy[a.id].net : 0;
+        }
     });
 
     const renderSide = (type) => getHierarchicallySortedAccounts(a => a.type === type).map(({ acc, isSub }) => {
-        const amt = balAll[acc.id]?.net || 0;
+        const amt = balAll[acc.id] ? balAll[acc.id].net : 0;
         if (type === 'Asset') totalAssets += amt;
         else if (type === 'Liability') totalLiab += amt;
         else if (type === 'Equity') totalEq += amt;
@@ -3604,7 +4119,8 @@ function buildCashflowStatementHtml(start, end, tagSlice, label) {
             const jVal = j.tags ? j.tags[tagSlice.tagId] : '';
             if (tagSlice.value === '__untagged__' ? !!jVal : jVal !== tagSlice.value) return;
         }
-        let delta = 0; const otherTypes = new Set();
+        let delta = 0;
+        const otherTypes = new Set();
         j.lines.forEach(l => {
             if (cashIds.has(l.accountId)) delta += (Number(l.debit) || 0) - (Number(l.credit) || 0);
             else { const a = getAccountById(l.accountId); if (a) otherTypes.add(a.type); }
@@ -3625,7 +4141,7 @@ function buildTrialBalanceHtml(start, end, tagSlice, label) {
     const bal = computeBalances(start, end, tagSlice);
     let totDr = 0, totCr = 0;
     const rows = getHierarchicallySortedAccounts().map(({ acc, isSub }) => {
-        const net = bal[acc.id]?.net || 0;
+        const net = bal[acc.id] ? bal[acc.id].net : 0;
         const isDrNorm = (acc.type === 'Asset' || acc.type === 'Expense');
         let dr = 0, cr = 0;
         if (isDrNorm) { if (net >= 0) dr = net; else cr = -net; }
@@ -3650,10 +4166,10 @@ function buildPnLByTagHtml(start, end, label, hideZero) {
     let gInc = 0, gExp = 0;
 
     const buildSec = (type) => getHierarchicallySortedAccounts(a => a.type === type).map(({ acc, isSub }) => {
-        const rowTot = balTotal[acc.id]?.net || 0;
+        const rowTot = balTotal[acc.id] ? balTotal[acc.id].net : 0;
         if (type === 'Income') gInc += rowTot; else gExp += rowTot;
         const cells = cols.map(c => {
-            const v = balByCol[c][acc.id]?.net || 0;
+            const v = balByCol[c][acc.id] ? balByCol[c][acc.id].net : 0;
             if (type === 'Income') totals.inc[c] += v; else totals.exp[c] += v;
             return `<td class="py-2 px-4 text-right tabular-nums whitespace-nowrap">${formatCurrency(v)}</td>`;
         }).join('');
@@ -3687,11 +4203,17 @@ function renderBackupSettings() {
 function saveLockDate() {
     const val = document.getElementById('lockDateInput').value;
     state.lockDate = /^\d{4}-\d{2}-\d{2}$/.test(val) ? val : '';
-    persistState(); updateHeaderLockPill(); renderBackupSettings();
+    persistState();
+    updateHeaderLockPill();
+    renderBackupSettings();
     showToast(state.lockDate ? `Period locked ≤ ${formatDateDisplay(state.lockDate)}.` : 'Lock cleared.');
 }
+
 function clearLockDate() {
-    state.lockDate = ''; persistState(); updateHeaderLockPill(); renderBackupSettings();
+    state.lockDate = '';
+    persistState();
+    updateHeaderLockPill();
+    renderBackupSettings();
     showToast('Accounting lock date cleared.');
 }
 
@@ -3702,7 +4224,7 @@ async function linkLocalSaveFile() {
     }
     try {
         const handle = await window.showSaveFilePicker({
-            suggestedName: `ledgerflow_${safeId(currentUser?.username) || 'user'}.json`,
+            suggestedName: `ledgerflow_${safeId(currentUser ? currentUser.username : 'user') || 'user'}.json`,
             types: [{ description: 'JSON Backup', accept: { 'application/json': ['.json'] } }]
         });
         ui.linkedFileHandle = handle;
@@ -3718,11 +4240,14 @@ async function downloadJsonBackup() {
         const filename = `ledgerflow_${uname}_backup_${formatDateISO(new Date())}.json`;
         const wasNative = await saveOrShareFile(filename, JSON.stringify(state, null, 2), 'application/json', false);
         if (!wasNative) showToast(`Downloaded ${filename}`);
-    } catch (_) { showToast('Backup export failed.', 'error'); }
+    } catch (_) {
+        showToast('Backup export failed.', 'error');
+    }
 }
 
 function openEncryptBackupModal() {
-    ui.backupCryptoMode = 'encrypt'; ui.backupCryptoCallback = null;
+    ui.backupCryptoMode = 'encrypt';
+    ui.backupCryptoCallback = null;
     document.getElementById('bcModalTitle').textContent = 'Encrypt Backup (AES-256-GCM)';
     document.getElementById('bcModalDesc').textContent = 'Choose a strong passphrase. You will need this exact passphrase to restore the backup file later.';
     document.getElementById('bcConfirmBox').classList.remove('hidden');
@@ -3734,7 +4259,8 @@ function openEncryptBackupModal() {
 }
 
 function openDecryptBackupModal(onPassphrase) {
-    ui.backupCryptoMode = 'decrypt'; ui.backupCryptoCallback = onPassphrase;
+    ui.backupCryptoMode = 'decrypt';
+    ui.backupCryptoCallback = onPassphrase;
     document.getElementById('bcModalTitle').textContent = 'Unlock Encrypted Backup';
     document.getElementById('bcModalDesc').textContent = 'This backup is AES-256-GCM encrypted. Enter the passphrase to decrypt and restore it.';
     document.getElementById('bcConfirmBox').classList.add('hidden');
@@ -3769,11 +4295,17 @@ async function submitBackupCryptoModal(e) {
             const wasNative = await saveOrShareFile(filename, JSON.stringify(env, null, 2), 'application/json', false);
             if (!wasNative) showToast(`Downloaded ${filename}`);
         } catch (err) {
-            errEl.textContent = err.message || 'Encryption failed.'; errEl.classList.remove('hidden');
+            errEl.textContent = err.message || 'Encryption failed.';
+            errEl.classList.remove('hidden');
         }
     } else if (typeof ui.backupCryptoCallback === 'function') {
-        try { await ui.backupCryptoCallback(pass); closeBackupCryptoModal(); }
-        catch (_) { errEl.textContent = 'Incorrect passphrase or corrupted backup file.'; errEl.classList.remove('hidden'); }
+        try {
+            await ui.backupCryptoCallback(pass);
+            closeBackupCryptoModal();
+        } catch (_) {
+            errEl.textContent = 'Incorrect passphrase or corrupted backup file.';
+            errEl.classList.remove('hidden');
+        }
     }
 }
 
@@ -3787,7 +4319,10 @@ function promptRestoreParsedBackup(parsedRaw) {
         requireWord: 'RESTORE',
         confirmBtnText: 'Overwrite & Restore',
         onConfirm: () => {
-            state = clean; persistState(); updateHeaderLockPill(); switchTab('dashboard');
+            state = clean;
+            persistState();
+            updateHeaderLockPill();
+            switchTab('dashboard');
             showToast('Backup restored successfully.');
         }
     });
@@ -3796,7 +4331,11 @@ function promptRestoreParsedBackup(parsedRaw) {
 function restoreJsonBackup(e) {
     const file = e.target.files[0];
     if (!file) return;
-    if (file.size > MAX_UPLOAD_BYTES) { showToast('Backup file exceeds 10 MB limit.', 'error'); e.target.value = ''; return; }
+    if (file.size > MAX_UPLOAD_BYTES) {
+        showToast('Backup file exceeds 10 MB limit.', 'error');
+        e.target.value = '';
+        return;
+    }
     const reader = new FileReader();
     reader.onload = (ev) => {
         try {
@@ -3809,8 +4348,12 @@ function restoreJsonBackup(e) {
                 });
             } else if (parsed && Array.isArray(parsed.accounts) && Array.isArray(parsed.journals)) {
                 promptRestoreParsedBackup(parsed);
-            } else { throw new Error('Invalid'); }
-        } catch (_) { showToast('Invalid JSON backup file.', 'error'); }
+            } else {
+                throw new Error('Invalid');
+            }
+        } catch (_) {
+            showToast('Invalid JSON backup file.', 'error');
+        }
         e.target.value = '';
     };
     reader.readAsText(file);
@@ -3820,17 +4363,30 @@ async function exportFullLedgerExcel() {
     try {
         const rows = [['Date', 'Narration', 'Tags', 'Account Code', 'Account Name', 'Debit', 'Credit']];
         state.journals.slice().sort((a, b) => a.date.localeCompare(b.date)).forEach(j => {
-            const tagStr = j.tags ? Object.entries(j.tags).map(([tid, v]) => `${getTagById(tid)?.name || tid}:${v}`).join('; ') : '';
+            const tagStr = j.tags ? Object.entries(j.tags).map(([tid, v]) => {
+                const t = getTagById(tid);
+                return `${t ? t.name : tid}:${v}`;
+            }).join('; ') : '';
             j.lines.forEach(l => {
                 const acc = getAccountById(l.accountId);
-                rows.push([j.date, sanitizeSpreadsheetCell(j.narration), sanitizeSpreadsheetCell(tagStr), acc?.code || '', sanitizeSpreadsheetCell(acc?.name || ''), Number(l.debit) || 0, Number(l.credit) || 0]);
+                rows.push([
+                    j.date,
+                    sanitizeSpreadsheetCell(j.narration),
+                    sanitizeSpreadsheetCell(tagStr),
+                    acc ? acc.code : '',
+                    sanitizeSpreadsheetCell(acc ? acc.name : ''),
+                    Number(l.debit) || 0,
+                    Number(l.credit) || 0
+                ]);
             });
         });
         const ws = XLSX.utils.aoa_to_sheet(rows);
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, 'Full Ledger');
         await exportWorkbook(wb, `ledgerflow_full_ledger_${formatDateISO(new Date())}.xlsx`);
-    } catch (_) { showToast('Export failed.', 'error'); }
+    } catch (_) {
+        showToast('Export failed.', 'error');
+    }
 }
 
 async function exportActiveReportExcel() {
@@ -3855,31 +4411,52 @@ async function exportActiveReportExcel() {
         const wb = XLSX.utils.book_new();
         XLSX.utils.book_append_sheet(wb, ws, ui.activeReport.toUpperCase());
         await exportWorkbook(wb, `ledgerflow_${ui.activeReport}_${formatDateISO(new Date())}.xlsx`);
-    } catch (_) { showToast('Excel export failed.', 'error'); }
+    } catch (_) {
+        showToast('Excel export failed.', 'error');
+    }
 }
 
 function confirmLoadSampleData() {
     openSafetyConfirm({
         title: 'Reload Sample Data',
         message: 'This replaces your current accounts, journals, tags, and rules with fresh sample data.',
-        showBackupBtn: true, requireWord: 'SAMPLE', confirmBtnText: 'Reload Sample Data',
-        onConfirm: () => { state = createSampleData(); persistState(); updateHeaderLockPill(); switchTab('dashboard'); showToast('Sample data loaded.'); }
+        showBackupBtn: true,
+        requireWord: 'SAMPLE',
+        confirmBtnText: 'Reload Sample Data',
+        onConfirm: () => {
+            state = createSampleData();
+            persistState();
+            updateHeaderLockPill();
+            switchTab('dashboard');
+            showToast('Sample data loaded.');
+        }
     });
 }
+
 function confirmClearJournals() {
     openSafetyConfirm({
         title: 'Clear All Journal Entries',
         message: 'Permanently delete every journal entry in this workspace while keeping your Chart of Accounts and rules.',
-        showBackupBtn: true, requireWord: 'CLEAR', confirmBtnText: 'Clear Journals',
-        onConfirm: () => { state.journals = []; persistState(); renderActiveTab(); showToast('All journals cleared.'); }
+        showBackupBtn: true,
+        requireWord: 'CLEAR',
+        confirmBtnText: 'Clear Journals',
+        onConfirm: () => {
+            state.journals = [];
+            persistState();
+            renderActiveTab();
+            showToast('All journals cleared.');
+        }
     });
 }
+
 function confirmDeleteAccountProfile() {
     if (!currentUser) return;
     openSafetyConfirm({
         title: 'Delete User Profile',
         message: `Delete @${currentUser.username} and all its stored data from this device?`,
-        showBackupBtn: true, requireWord: 'DELETE', confirmBtnText: 'Delete Profile',
+        showBackupBtn: true,
+        requireWord: 'DELETE',
+        confirmBtnText: 'Delete Profile',
         onConfirm: () => {
             const id = currentUser.id;
             usersRegistry = usersRegistry.filter(u => u.id !== id);
@@ -3892,30 +4469,86 @@ function confirmDeleteAccountProfile() {
 }
 
 // =====================================================================
-// 16. INITIALIZATION & DELEGATED LISTENERS
+// 16. INITIALIZATION & DELEGATED EVENT LISTENERS (NO INLINE USER JS)
 // =====================================================================
 function bindDelegatedListeners() {
-    document.getElementById('quickPickUsersList')?.addEventListener('click', (e) => {
+    const qpList = document.getElementById('quickPickUsersList');
+    if (qpList) qpList.addEventListener('click', (e) => {
         const btn = e.target.closest('.quick-pick-user-btn');
         if (btn && btn.dataset.username) quickFillUser(btn.dataset.username);
     });
-    document.getElementById('stagingTableBody')?.addEventListener('change', (e) => {
-        const sel = e.target.closest('.staging-tag-sel');
-        if (!sel) return;
-        const idx = Number(sel.dataset.rowIdx), tid = sel.dataset.tagId;
-        if (ui.importStagedRows[idx] && isSafeObjectKey(tid)) {
-            if (!ui.importStagedRows[idx].tags) ui.importStagedRows[idx].tags = {};
-            ui.importStagedRows[idx].tags[tid] = sel.value;
-        }
+
+    const regBody = document.getElementById('journalRegisterBody');
+    if (regBody) regBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        if (btn.dataset.action === 'edit-journal') openManualJournalModal(btn.dataset.id);
+        else if (btn.dataset.action === 'delete-journal') deleteJournal(btn.dataset.id);
     });
+
+    const accBody = document.getElementById('accountsTableBody');
+    if (accBody) accBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        if (btn.dataset.action === 'edit-account') openAccountModal(btn.dataset.id);
+        else if (btn.dataset.action === 'delete-account') deleteAccount(btn.dataset.id);
+    });
+
+    const tagsBox = document.getElementById('tagsListContainer');
+    if (tagsBox) tagsBox.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        if (btn.dataset.action === 'edit-tag') openTagModal(btn.dataset.id);
+        else if (btn.dataset.action === 'delete-tag') deleteTag(btn.dataset.id);
+    });
+
+    const rulesBody = document.getElementById('rulesTableBody');
+    if (rulesBody) rulesBody.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-action]');
+        if (!btn) return;
+        if (btn.dataset.action === 'edit-rule') openRuleModal(btn.dataset.id);
+        else if (btn.dataset.action === 'delete-rule') deleteRule(btn.dataset.id);
+    });
+
+    const stgBody = document.getElementById('stagingTableBody');
+    if (stgBody) {
+        stgBody.addEventListener('click', (e) => {
+            const btn = e.target.closest('button[data-action="quick-rule"]');
+            if (btn) openQuickRuleModal(Number(btn.dataset.rowIdx));
+        });
+        stgBody.addEventListener('change', (e) => {
+            const cb = e.target.closest('.staging-select-cb');
+            if (cb) {
+                const idx = Number(cb.dataset.rowIdx);
+                if (ui.importStagedRows[idx]) ui.importStagedRows[idx].selected = cb.checked;
+                return;
+            }
+            const dt = e.target.closest('.staging-date-inp');
+            if (dt) {
+                onStagingDateEdit(Number(dt.dataset.rowIdx), dt.value);
+                return;
+            }
+            const sel = e.target.closest('.staging-tag-sel');
+            if (sel) {
+                const idx = Number(sel.dataset.rowIdx), tid = sel.dataset.tagId;
+                if (ui.importStagedRows[idx] && isSafeObjectKey(tid)) {
+                    if (!ui.importStagedRows[idx].tags) ui.importStagedRows[idx].tags = {};
+                    ui.importStagedRows[idx].tags[tid] = sel.value;
+                }
+            }
+        });
+    }
+
     ['pointerdown', 'keydown', 'touchstart'].forEach(evt => {
         document.addEventListener(evt, resetIdleTimer, { passive: true });
     });
+
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             AccountSearchSelect.close();
             if (ui.safetyConfirm) closeSafetyConfirm();
-            if (!document.getElementById('backupCryptoModal').classList.contains('hidden')) closeBackupCryptoModal();
+            const bc = document.getElementById('backupCryptoModal');
+            if (bc && !bc.classList.contains('hidden')) closeBackupCryptoModal();
         }
     });
 }
