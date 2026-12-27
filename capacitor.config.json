@@ -3,7 +3,8 @@
 "appName": "LedgerFlow Personal",
 "webDir": "www",
 "android": {
-"allowMixedContent": true,
+"allowMixedContent": false,
+"webContentsDebuggingEnabled": false,
 "backgroundColor": "#0f172a"
 },
 "server": {
