@@ -1,9 +1,10 @@
 /**
  * LedgerFlow Personal — Android Preparation Script
  *
- * 1. Adds WRITE_EXTERNAL_STORAGE (maxSdkVersion="29") to AndroidManifest.xml
- *    so Android 9/10 devices can also save backups to Documents/LedgerFlow/.
- * 2. Generates Android launcher icons & splash screens from assets/icon.svg.
+ * 1. Ensures @capacitor/filesystem and @capacitor/share are installed.
+ * 2. Adds WRITE_EXTERNAL_STORAGE (maxSdkVersion="29") to AndroidManifest.xml
+ *    and hardens allowBackup / usesCleartextTraffic flags.
+ * 3. Generates Android launcher icons & splash screens from assets/icon.svg.
  */
 
 const fs = require('fs');
@@ -61,7 +62,6 @@ function patchAndroidManifest() {
 
     fs.writeFileSync(MANIFEST_PATH, xml, 'utf8');
     console.log('✓ Hardened AndroidManifest.xml (allowBackup=false, usesCleartextTraffic=false)');
-}
 }
 
 function generateIcons() {
