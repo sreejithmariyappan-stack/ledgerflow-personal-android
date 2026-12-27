@@ -1,4 +1,5 @@
 /* LedgerFlow Personal - Android Preparation Script */
+/* Ensures native plugins, manifest hardening, soft-keyboard resizing, and app icons are configured before Gradle builds the APK */
 const fs = require('fs');
 const path = require('path');
 const { execFileSync } = require('child_process');
@@ -27,12 +28,14 @@ function ensurePlugins() {
     console.log('Installed native plugins successfully.');
 }
 
-/* 2. Patch AndroidManifest.xml with legacy storage permission and security flags */
+/* 2. Patch AndroidManifest.xml with legacy storage permission, security flags, and keyboard resize mode */
 function patchManifest() {
     if (!fs.existsSync(MANIFEST)) {
         throw new Error('AndroidManifest.xml not found at ' + MANIFEST);
     }
     let xml = fs.readFileSync(MANIFEST, 'utf8');
+
+    /* Allow saving to Documents on Android 9/10 (Scoped Storage handles Android 11+) */
     const perm = '<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" android:maxSdkVersion="29" />';
     if (!xml.includes('WRITE_EXTERNAL_STORAGE')) {
         xml = xml.replace(/<application\b/, perm + '\n    <application');
@@ -40,18 +43,28 @@ function patchManifest() {
     } else {
         console.log('WRITE_EXTERNAL_STORAGE permission already present.');
     }
+
     /* Disable unencrypted Android cloud and ADB backups */
     if (/android:allowBackup="true"/.test(xml)) {
         xml = xml.replace(/android:allowBackup="true"/, 'android:allowBackup="false"');
     } else if (!/android:allowBackup=/.test(xml)) {
         xml = xml.replace(/<application\b/, '<application android:allowBackup="false"');
     }
+
     /* Disable cleartext HTTP traffic */
     if (/android:usesCleartextTraffic="true"/.test(xml)) {
         xml = xml.replace(/android:usesCleartextTraffic="true"/, 'android:usesCleartextTraffic="false"');
     } else if (!/android:usesCleartextTraffic=/.test(xml)) {
         xml = xml.replace(/<application\b/, '<application android:usesCleartextTraffic="false"');
     }
+
+    /* Ensure Android resizes the WebView cleanly when the soft keyboard opens */
+    if (/android:windowSoftInputMode="[^"]*"/.test(xml)) {
+        xml = xml.replace(/android:windowSoftInputMode="[^"]*"/, 'android:windowSoftInputMode="adjustResize"');
+    } else if (/<activity\b/.test(xml)) {
+        xml = xml.replace(/<activity\b/, '<activity android:windowSoftInputMode="adjustResize"');
+    }
+
     fs.writeFileSync(MANIFEST, xml, 'utf8');
     console.log('Hardened AndroidManifest.xml successfully.');
 }
