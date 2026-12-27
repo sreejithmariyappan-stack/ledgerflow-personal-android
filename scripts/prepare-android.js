@@ -62,7 +62,7 @@ function patchAndroidManifest() {
 
     fs.writeFileSync(MANIFEST_PATH, xml, 'utf8');
     console.log('✓ Hardened AndroidManifest.xml (allowBackup=false, usesCleartextTraffic=false)');
-}
+
 
 function generateIcons() {
     if (!fs.existsSync(ICON_SVG)) {
