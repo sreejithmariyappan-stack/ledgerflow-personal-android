@@ -7,7 +7,7 @@
 
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC_HTML = path.join(ROOT, 'src', 'index.html');
@@ -40,8 +40,10 @@ function main() {
     // 4. Compile Tailwind CSS statically from src/index.html (100% offline, zero runtime CDN)
     fs.writeFileSync(TMP_CSS_IN, '@tailwind base;\n@tailwind components;\n@tailwind utilities;\n', 'utf8');
     const tailwindOut = path.join(VENDOR_DIR, 'tailwind.css');
-    execSync(
-        `npx tailwindcss -i "${TMP_CSS_IN}" -o "${tailwindOut}" --content "${SRC_HTML}" --minify`,
+    const twBin = path.join(ROOT, 'node_modules', '.bin', process.platform === 'win32' ? 'tailwindcss.cmd' : 'tailwindcss');
+    execFileSync(
+        twBin,
+        ['-i', TMP_CSS_IN, '-o', tailwindOut, '--content', SRC_HTML, '--minify'],
         { stdio: 'inherit', cwd: ROOT }
     );
     fs.unlinkSync(TMP_CSS_IN);
@@ -71,6 +73,13 @@ function main() {
         /<script\s+src="https:\/\/cdn\.sheetjs\.com\/[^"]*xlsx\.full\.min\.js"><\/script>/i,
         '<script src="./vendor/xlsx.full.min.js"></script>'
     );
+
+    // 6. Inject strict offline Content-Security-Policy (blocks external network calls & remote scripts)
+    const cspMeta = '<meta http-equiv="Content-Security-Policy" content="default-src \'self\' https://localhost capacitor://localhost; script-src \'self\' \'unsafe-inline\'; style-src \'self\' \'unsafe-inline\'; img-src \'self\' data: blob:; font-src \'self\' data:; connect-src \'self\' https://localhost; object-src \'none\'; base-uri \'self\';">';
+    if (!/http-equiv=["']Content-Security-Policy["']/i.test(html)) {
+        html = html.replace(/<head>/i, '<head>\n    ' + cspMeta);
+        console.log('✓ Injected strict offline Content-Security-Policy');
+    }
 
     fs.writeFileSync(path.join(WWW_DIR, 'index.html'), html, 'utf8');
     console.log('✓ Generated offline www/index.html successfully!');
