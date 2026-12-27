@@ -52,6 +52,10 @@ function main() {
     // 5. Rewrite CDN tags in src/index.html to local ./vendor/ paths
     let html = fs.readFileSync(SRC_HTML, 'utf8');
 
+    // Strip any accidental markdown code fences pasted at the top/bottom of src/index.html
+    html = html.replace(/^\s*\x60{3}[a-zA-Z]*\r?\n/, '');
+    html = html.replace(/\r?\n\x60{3}\s*(?:eof)?\s*$/i, '');
+
     // Replace Tailwind Play CDN with compiled static CSS
     html = html.replace(
         /<script\s+src="https:\/\/cdn\.tailwindcss\.com"><\/script>/i,
